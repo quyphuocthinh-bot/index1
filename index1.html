@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <!-- ĐẠI ĐẾ GIẢI TRÍ KHÔNG GIAN VIỆT NAM — SUPREME APEX ULTRA v23.2 (CORS RESILIENCE + SAFE HLS + TRANSLATE FALLBACK + EMPTY GUARD) | Tác giả: QUÝ PHƯỚC THỊNH -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ĐẠI ĐẾ GIẢI TRÍ KHÔNG GIAN VIỆT NAM v23.2: Trung tâm Kênh TV Toàn Cầu, HTV/HTVC, VTV/VTVgo, IPTV HLS Auto-Failover & Multi-Playlist, Global Cinema, Audio 3D DSP, Dịch Đa Ngôn Ngữ.">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#030614">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; media-src 'self' https: blob: data:; connect-src 'self' https: blob: data:;">
+    <title>ĐẠI ĐẾ GIẢI TRÍ KHÔNG GIAN VIỆT NAM v23.2 — Supreme Ultra TV Hub &amp; HTV/VTV Edition</title>
+
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer crossorigin="anonymous"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:wght@600;700&family=Orbitron:wght@500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :focus-visible { outline: 3px solid var(--accent-1); outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+
+        :root,
+        [data-theme="surreal-diamond"] {
+            --bg-primary: #030614; --bg-secondary: #0a112b;
+            --accent-1: #00f0ff; --accent-2: #a855f7; --accent-3: #e9c987;
+            --text-main: #f8fafc; --glass-bg: rgba(9, 15, 36, 0.8);
+            --glass-border: rgba(0, 240, 255, 0.35); --glass-highlight: rgba(233, 201, 135, 0.24);
+            --glow: 0 0 34px rgba(0, 240, 255, 0.34), 0 0 68px rgba(168, 85, 247, 0.2);
+            --font-display: 'Cinzel', 'Orbitron', 'Be Vietnam Pro', serif;
+            --radius-panel: 24px;
+            --pattern-bg: linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(233,201,135,0.03) 1px, transparent 1px);
+            --pattern-size: 48px 48px;
+        }
+        [data-theme="cyber-nebula"] {
+            --bg-primary: #030614; --bg-secondary: #0a112b;
+            --accent-1: #00f0ff; --accent-2: #a855f7; --accent-3: #ff2e93;
+            --text-main: #f8fafc; --glass-bg: rgba(10, 17, 43, 0.8);
+            --glass-border: rgba(0, 240, 255, 0.38); --glass-highlight: rgba(255, 255, 255, 0.16);
+            --glow: 0 0 34px rgba(0, 240, 255, 0.35), 0 0 68px rgba(168, 85, 247, 0.18);
+            --font-display: 'Orbitron', 'Be Vietnam Pro', sans-serif;
+            --radius-panel: 24px;
+            --pattern-bg: linear-gradient(rgba(0,240,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.035) 1px, transparent 1px);
+            --pattern-size: 46px 46px;
+        }
+        [data-theme="royal-gold"] {
+            --bg-primary: #0b0803; --bg-secondary: #1b1306;
+            --accent-1: #ffd700; --accent-2: #f59e0b; --accent-3: #fff5c0;
+            --text-main: #fef9e7; --glass-bg: rgba(22, 16, 6, 0.86);
+            --glass-border: rgba(255, 215, 0, 0.52); --glass-highlight: rgba(255, 238, 170, 0.25);
+            --glow: 0 0 32px rgba(255, 215, 0, 0.38);
+            --font-display: 'Cinzel', 'Cormorant Garamond', serif;
+            --radius-panel: 14px;
+            --pattern-bg: repeating-linear-gradient(45deg, rgba(255,215,0,0.03) 0 1px, transparent 1px 22px);
+            --pattern-size: auto;
+        }
+        [data-theme="emerald-quantum"] {
+            --bg-primary: #010e09; --bg-secondary: #042217;
+            --accent-1: #10b981; --accent-2: #00ffc8; --accent-3: #6ee7b7;
+            --text-main: #ecfdf5; --glass-bg: rgba(3, 28, 19, 0.84);
+            --glass-border: rgba(0, 255, 200, 0.36); --glass-highlight: rgba(110, 231, 183, 0.18);
+            --glow: 0 0 30px rgba(16, 185, 129, 0.38);
+            --font-display: 'Space Mono', 'Be Vietnam Pro', monospace;
+            --radius-panel: 14px;
+            --pattern-bg: linear-gradient(90deg, rgba(0,255,200,0.035) 1px, transparent 1px);
+            --pattern-size: 32px 32px;
+        }
+        [data-theme="crimson-nova"] {
+            --bg-primary: #120308; --bg-secondary: #260712;
+            --accent-1: #ff2a5f; --accent-2: #ff7b00; --accent-3: #ffd166;
+            --text-main: #fff1f2; --glass-bg: rgba(36, 7, 17, 0.84);
+            --glass-border: rgba(255, 42, 95, 0.44); --glass-highlight: rgba(255, 209, 102, 0.22);
+            --glow: 0 0 32px rgba(255, 42, 95, 0.42);
+            --font-display: 'Orbitron', 'Be Vietnam Pro', sans-serif;
+            --radius-panel: 20px;
+            --pattern-bg: repeating-linear-gradient(-35deg, rgba(255,42,95,0.04) 0 2px, transparent 2px 26px);
+            --pattern-size: auto;
+        }
+        [data-theme="arctic-holo"] {
+            --bg-primary: #030e1c; --bg-secondary: #081e38;
+            --accent-1: #38bdf8; --accent-2: #e0f2fe; --accent-3: #818cf8;
+            --text-main: #f0f9ff; --glass-bg: rgba(10, 32, 58, 0.78);
+            --glass-border: rgba(186, 230, 253, 0.46); --glass-highlight: rgba(255, 255, 255, 0.3);
+            --glow: 0 0 32px rgba(56, 189, 248, 0.38);
+            --font-display: 'Be Vietnam Pro', sans-serif;
+            --radius-panel: 28px;
+            --pattern-bg: radial-gradient(rgba(224,242,254,0.12) 1px, transparent 1px);
+            --pattern-size: 26px 26px;
+        }
+        [data-theme="amethyst-void"] {
+            --bg-primary: #0b0417; --bg-secondary: #1a0936;
+            --accent-1: #c084fc; --accent-2: #f472b6; --accent-3: #38bdf8;
+            --text-main: #faf5ff; --glass-bg: rgba(24, 9, 49, 0.82);
+            --glass-border: rgba(192, 132, 252, 0.42); --glass-highlight: rgba(244, 114, 182, 0.22);
+            --glow: 0 0 32px rgba(192, 132, 252, 0.4);
+            --font-display: 'Cinzel', 'Orbitron', serif;
+            --radius-panel: 26px 6px 26px 6px;
+            --pattern-bg: radial-gradient(circle at 50% 50%, rgba(192,132,252,0.08) 0, transparent 58%);
+            --pattern-size: 130px 130px;
+        }
+        [data-theme="solar-plasma"] {
+            --bg-primary: #140702; --bg-secondary: #2d1004;
+            --accent-1: #ff6b00; --accent-2: #ff007f; --accent-3: #ffe600;
+            --text-main: #fff7ed; --glass-bg: rgba(41, 15, 4, 0.84);
+            --glass-border: rgba(255, 107, 0, 0.48); --glass-highlight: rgba(255, 230, 0, 0.22);
+            --glow: 0 0 34px rgba(255, 107, 0, 0.42);
+            --font-display: 'Orbitron', 'Be Vietnam Pro', sans-serif;
+            --radius-panel: 18px;
+            --pattern-bg: conic-gradient(from 90deg at 1px 1px, transparent 90deg, rgba(255,230,0,0.05) 0);
+            --pattern-size: 38px 38px;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif; background-color: var(--bg-primary); color: var(--text-main);
+            background-image: var(--pattern-bg),
+                radial-gradient(circle at 15% 12%, color-mix(in srgb, var(--accent-1) 22%, transparent), transparent 40%),
+                radial-gradient(circle at 86% 16%, color-mix(in srgb, var(--accent-2) 20%, transparent), transparent 44%),
+                radial-gradient(circle at 50% 88%, color-mix(in srgb, var(--accent-3) 14%, transparent), transparent 48%);
+            background-size: var(--pattern-size), cover, cover, cover;
+            background-attachment: fixed; overflow-x: hidden;
+        }
+        #ambient-bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; will-change: transform; }
+        .content-layer { position: relative; z-index: 1; }
+        .font-futuristic { font-family: var(--font-display); }
+
+        .glass-panel {
+            background: var(--glass-bg); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--glass-border); border-radius: var(--radius-panel);
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58), inset 0 1px 0 var(--glass-highlight);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .glass-card-3d { will-change: transform; }
+        .glass-card-3d:hover { transform: translateY(-4px) scale(1.015); box-shadow: var(--glow); border-color: var(--accent-1); }
+
+        .neon-text {
+            background: linear-gradient(95deg, var(--accent-3), var(--accent-1), var(--accent-2), var(--accent-3));
+            background-size: 240% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+            animation: shimmerText 7s linear infinite;
+        }
+        @keyframes shimmerText { 0% { background-position: 0% center; } 100% { background-position: 240% center; } }
+
+        .surreal-orbit {
+            width: 240px; height: 240px; border: 1px solid color-mix(in srgb, var(--accent-1) 35%, transparent);
+            border-radius: 50%; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+            box-shadow: 0 0 80px color-mix(in srgb, var(--accent-2) 22%, transparent), inset 0 0 60px color-mix(in srgb, var(--accent-1) 14%, transparent);
+            pointer-events: none; z-index: 0; animation: orbitSpin 28s linear infinite; will-change: transform;
+        }
+        .surreal-orbit::before, .surreal-orbit::after {
+            content: ""; position: absolute; border: 1px solid color-mix(in srgb, var(--accent-3) 38%, transparent);
+            border-radius: 50%; inset: 18px; transform: rotateX(68deg) rotate(25deg);
+        }
+        .surreal-orbit::after {
+            inset: -18px; border-color: color-mix(in srgb, var(--accent-2) 38%, transparent);
+            transform: rotateX(70deg) rotate(-35deg);
+        }
+        @keyframes orbitSpin { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            color: #040714; font-weight: 800; box-shadow: var(--glow);
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+        .btn-accent:hover { transform: translateY(-1px); opacity: 0.94; }
+
+        .btn-gold {
+            background: linear-gradient(110deg, #fff1c9, #e9c987, #b99454);
+            color: #161321; font-weight: 800;
+            box-shadow: 0 0 22px rgba(233, 201, 135, 0.35);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+        .btn-htv {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            color: #fff; font-weight: 800;
+            box-shadow: 0 0 20px rgba(0, 114, 255, 0.45);
+        }
+        .btn-vtv {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: #fff; font-weight: 800;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.45);
+        }
+
+        .theme-pill {
+            display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px;
+            font-size: 11px; font-weight: 600; background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.85); white-space: nowrap;
+        }
+        .theme-pill.active-theme {
+            background: linear-gradient(135deg, color-mix(in srgb, var(--accent-1) 28%, transparent), color-mix(in srgb, var(--accent-2) 28%, transparent));
+            border-color: var(--accent-1); color: #fff; box-shadow: 0 0 14px color-mix(in srgb, var(--accent-1) 48%, transparent);
+        }
+
+        @keyframes marquee { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
+        .marquee-track { display: flex; width: max-content; animation: marquee 46s linear infinite; will-change: transform; }
+        .marquee-track:hover { animation-play-state: paused; }
+
+        input[type="range"].eq-slider { -webkit-appearance: none; appearance: none; background: rgba(255,255,255,0.16); height: 6px; border-radius: 999px; }
+        input[type="range"].eq-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-1); border: 2px solid #fff; cursor: pointer; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--accent-1), var(--accent-2)); border-radius: 999px; }
+
+        .tab-btn.active { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #050814; font-weight: 800; box-shadow: var(--glow); border-color: transparent; }
+        .tab-btn.active-gold { background: linear-gradient(110deg, #fff1c9, #d7b66d); color: #161321; font-weight: 800; box-shadow: 0 0 24px rgba(233, 201, 135, 0.45); border-color: transparent; }
+        .tab-btn.active-htv { background: linear-gradient(135deg, #00c6ff, #0072ff); color: #fff; font-weight: 800; box-shadow: 0 0 24px rgba(0, 198, 255, 0.5); border-color: transparent; }
+        .tab-btn.active-vtv { background: linear-gradient(135deg, #ff3b3b, #b91c1c); color: #fff; font-weight: 800; box-shadow: 0 0 24px rgba(239, 68, 68, 0.5); border-color: transparent; }
+
+        .tv-filter-cinema { filter: contrast(1.12) saturate(1.15) brightness(0.98); }
+        .tv-filter-vivid { filter: contrast(1.18) saturate(1.38) brightness(1.04); }
+        .tv-filter-hdr { filter: contrast(1.24) saturate(1.28) brightness(1.06); }
+
+        .cinema-card { position: relative; overflow: hidden; min-height: 196px; padding: 16px; display: flex; flex-direction: column; }
+        .cinema-card::before { content: ""; position: absolute; width: 140px; height: 140px; border-radius: 50%; background: color-mix(in srgb, var(--accent-2) 10%, transparent); right: -60px; top: -60px; pointer-events: none; }
+        .channel-tile-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: linear-gradient(135deg, #0f172a, #1e293b); }
+        .filter-pill.active-filter { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #040714; font-weight: 800; border-color: transparent; }
+
+        .status-badge-live { background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+        .status-badge-token { background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(251, 191, 36, 0.45); color: #fcd34d; }
+        .status-badge-web { background: rgba(56, 189, 248, 0.18); border: 1px solid rgba(125, 211, 252, 0.4); color: #bae6fd; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <canvas id="ambient-bg-canvas" aria-hidden="true"></canvas>
+    <div class="content-layer flex flex-col min-h-screen">
+
+        <!-- TOP STICKY BAR -->
+        <div class="w-full border-b border-white/10 bg-black/80 backdrop-blur-xl sticky top-0 z-50 shadow-lg">
+            <div class="max-w-7xl mx-auto px-3 py-2 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+                <div class="flex items-center justify-between gap-2 text-xs font-semibold">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                        <span class="text-white/95 truncate tracking-wide" id="topbar-brand"></span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-mono">SUPREME v23.2 PRO</span>
+                        <span id="fps-badge" class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[10px] font-mono">60 FPS</span>
+                        <span id="live-sync-status" class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono">DIRECT-FIRST</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 lg:pb-0" id="theme-selector" role="group" aria-label="Chọn chủ đề giao diện">
+                    <button data-theme-btn="surreal-diamond" onclick="setTheme('surreal-diamond')" class="theme-pill active-theme"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-amber-200 via-cyan-400 to-purple-500"></span><span>Siêu Thực</span></button>
+                    <button data-theme-btn="royal-gold" onclick="setTheme('royal-gold')" class="theme-pill"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-yellow-300 via-amber-500 to-yellow-700"></span><span>Hoàng Kim</span></button>
+                    <button data-theme-btn="cyber-nebula" onclick="setTheme('cyber-nebula')" class="theme-pill"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-cyan-400 via-purple-500 to-pink-500"></span><span>Tinh Vân</span></button>
+                    <button data-theme-btn="emerald-quantum" onclick="setTheme('emerald-quantum')" class="theme-pill"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-emerald-400 via-teal-300 to-emerald-600"></span><span>Ngọc Lục Bảo</span></button>
+                    <button data-theme-btn="crimson-nova" onclick="setTheme('crimson-nova')" class="theme-pill"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-rose-500 via-orange-400 to-amber-300"></span><span>Huyết Phượng</span></button>
+                    <button data-theme-btn="arctic-holo" onclick="setTheme('arctic-holo')" class="theme-pill"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-sky-200 via-cyan-400 to-indigo-400"></span><span>Băng Tinh</span></button>
+                    <button data-theme-btn="amethyst-void" onclick="setTheme('amethyst-void')" class="theme-pill"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-purple-400 via-pink-400 to-sky-400"></span><span>Thạch Anh Tím</span></button>
+                    <button data-theme-btn="solar-plasma" onclick="setTheme('solar-plasma')" class="theme-pill"><span class="w-3 h-3 rounded-full bg-gradient-to-tr from-orange-500 via-pink-600 to-yellow-400"></span><span>Nhật Thực</span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SURREAL GRAND HEADER -->
+        <header class="relative overflow-hidden border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 py-6">
+                <div class="glass-panel p-6 sm:p-9 relative overflow-hidden">
+                    <div class="surreal-orbit"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="flex flex-col items-center shrink-0">
+                            <canvas id="lotus-left" width="176" height="128" class="rounded-xl shadow-2xl border border-cyan-300/40 bg-black/30 backdrop-blur-sm"></canvas>
+                            <span class="text-[11px] mt-2 font-bold tracking-[0.18em] text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-amber-200 to-cyan-300 uppercase">Quốc Hoa Đa Sắc</span>
+                        </div>
+
+                        <div class="text-center flex-1 space-y-3">
+                            <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-amber-300/40 text-[10px] sm:text-xs font-bold tracking-[0.16em] uppercase" id="hero-eyebrow"></div>
+                            <h1 class="font-futuristic text-2xl sm:text-4xl md:text-5xl font-black tracking-wider neon-text leading-tight" id="hero-title"></h1>
+                            <p class="text-xs sm:text-sm md:text-base text-white/85 font-medium max-w-3xl mx-auto">
+                                Phiên bản <strong>Supreme v23.2 Pro</strong>: <strong>Direct-First Fetch (Tùy Chọn Proxy)</strong> • <strong>Empty-List Guard</strong> • <strong>Pathname HLS Detector</strong> • <strong>Multi-Provider Translate + Fallback</strong>
+                            </p>
+                            <div class="pt-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs">
+                                <button onclick="switchTab('tv')" class="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/50 text-cyan-200 font-bold transition">📺 TV Trực Tuyến</button>
+                                <button onclick="switchTab('tvlinks')" class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-300/50 text-amber-200 font-bold transition">🔗 Link Kênh TV &amp; M3U</button>
+                                <button onclick="switchTab('htv')" class="px-3.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/50 text-sky-200 font-bold transition">📡 Kênh HTV (10+)</button>
+                                <button onclick="switchTab('vtv')" class="px-3.5 py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/35 border border-red-400/50 text-red-200 font-bold transition">🔴 Kênh VTV (11+)</button>
+                                <div class="px-3.5 py-1.5 rounded-xl bg-black/50 border border-white/15 flex items-center gap-2">
+                                    <span>⭐ TV Yêu thích: <strong id="fav-count-badge" class="text-amber-300">0</strong></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col items-center shrink-0">
+                            <canvas id="flag-right" width="176" height="114" class="rounded-lg shadow-2xl border border-yellow-400/50"></canvas>
+                            <span class="text-[11px] mt-2 font-bold tracking-[0.2em] text-yellow-300/95 uppercase">Vươn Tầm Thế Giới</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- QUICK ACCESS -->
+        <section class="border-b border-white/10 bg-black/55 backdrop-blur-md py-2">
+            <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300/90 flex items-center gap-1.5"><span>⚡</span> KẾT NỐI NHANH:</span>
+                <div class="flex flex-wrap items-center gap-2" id="quick-links-bar"></div>
+            </div>
+        </section>
+
+        <!-- WORLD CLOCK TICKER -->
+        <section class="border-b border-white/10 bg-black/45 backdrop-blur-md py-2.5 overflow-hidden">
+            <div class="marquee-track flex items-center gap-6 px-4 text-xs sm:text-sm" id="world-clock-ticker"></div>
+        </section>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="max-w-7xl mx-auto px-4 py-6 space-y-7 flex-1 w-full">
+
+            <!-- AUDIO 3D DSP -->
+            <section class="glass-panel p-5 md:p-6">
+                <div class="flex flex-col lg:flex-row gap-6 items-stretch">
+                    <div class="flex-1 flex flex-col">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xl">🎧</span>
+                                <h2 class="font-futuristic text-base sm:text-lg font-bold tracking-wide">DÀN ÂM THANH &amp; SÓNG ÂM 3D (STEREO DSP)</h2>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button id="play-audio-btn" onclick="toggleAudioSynth()" class="btn-accent px-4 py-1.5 rounded-full text-xs sm:text-sm flex items-center gap-1.5">
+                                    <span id="play-icon">▶</span> <span id="play-text">Phát Nhạc Không Gian</span>
+                                </button>
+                                <label class="cursor-pointer px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-medium transition">
+                                    📂 Tải Nhạc MP3
+                                    <input type="file" id="audio-upload" accept="audio/*" class="hidden" onchange="handleAudioUpload(event)">
+                                </label>
+                            </div>
+                        </div>
+                        <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-black/65 h-36 sm:h-40 shadow-inner">
+                            <canvas id="visualizer-canvas" class="w-full h-full block"></canvas>
+                            <div id="audio-status-badge" class="absolute bottom-2.5 left-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur text-[11px] text-white/90 border border-white/15">
+                                Sẵn sàng • Biquad EQ + StereoPannerNode + MP3
+                            </div>
+                        </div>
+                        <audio id="local-audio-player" controls class="w-full mt-2.5 hidden rounded-xl h-9"></audio>
+                    </div>
+                    <div class="lg:w-80 flex flex-col justify-between bg-black/45 rounded-2xl p-4 border border-white/12">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-white/80 mb-3 flex items-center justify-between">
+                            <span>🎛️ Equalizer 3D</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/20">Biquad + StereoPanner</span>
+                        </h3>
+                        <div class="space-y-2.5 text-xs">
+                            <div><div class="flex justify-between mb-1"><span>Âm Trầm (Bass 60Hz)</span><span id="bass-val" class="font-mono text-cyan-300">+0 dB</span></div><input type="range" min="-15" max="15" value="0" class="eq-slider w-full" oninput="updateEQ('bass', this.value)"></div>
+                            <div><div class="flex justify-between mb-1"><span>Âm Trung (Mid 1kHz)</span><span id="mid-val" class="font-mono text-cyan-300">+0 dB</span></div><input type="range" min="-15" max="15" value="0" class="eq-slider w-full" oninput="updateEQ('mid', this.value)"></div>
+                            <div><div class="flex justify-between mb-1"><span>Âm Bổng (Treble 10kHz)</span><span id="treble-val" class="font-mono text-cyan-300">+0 dB</span></div><input type="range" min="-15" max="15" value="0" class="eq-slider w-full" oninput="updateEQ('treble', this.value)"></div>
+                            <div><div class="flex justify-between mb-1"><span>Âm Lượng Tổng</span><span id="vol-val" class="font-mono text-cyan-300">70%</span></div><input type="range" min="0" max="100" value="70" class="eq-slider w-full" oninput="updateEQ('volume', this.value)"></div>
+                        </div>
+                        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
+                            <span class="text-white/75">Hiệu ứng không gian Stereo (8D)</span>
+                            <button id="spatial-btn" onclick="toggleSpatial()" class="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white/95 hover:bg-white/20 transition font-semibold">Đang Tắt</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NAVIGATION TABS -->
+            <nav class="flex flex-wrap gap-2 justify-center" aria-label="Điều hướng chính">
+                <button onclick="switchTab('tv')" id="tab-tv" class="tab-btn active px-4 py-2.5 rounded-2xl glass-panel text-xs sm:text-sm font-semibold transition">📺 TV Trực Tuyến (HLS)</button>
+                <button onclick="switchTab('tvlinks')" id="tab-tvlinks" class="tab-btn px-4 py-2.5 rounded-2xl glass-panel text-xs sm:text-sm font-semibold transition border-amber-300/50 text-amber-200">🔗 Danh Mục Link TV</button>
+                <button onclick="switchTab('htv')" id="tab-htv" class="tab-btn px-4 py-2.5 rounded-2xl glass-panel text-xs sm:text-sm font-semibold transition border-sky-400/50 text-sky-200">📡 Kênh HTV (HTVC)</button>
+                <button onclick="switchTab('vtv')" id="tab-vtv" class="tab-btn px-4 py-2.5 rounded-2xl glass-panel text-xs sm:text-sm font-semibold transition border-red-400/50 text-red-200">🔴 Kênh VTV (VTVgo)</button>
+                <button onclick="switchTab('cinema')" id="tab-cinema" class="tab-btn px-4 py-2.5 rounded-2xl glass-panel text-xs sm:text-sm font-semibold transition border-amber-300/40">🎬 Global Cinema</button>
+                <button onclick="switchTab('news')" id="tab-news" class="tab-btn px-4 py-2.5 rounded-2xl glass-panel text-xs sm:text-sm font-semibold transition">📰 Tin Tức</button>
+                <button onclick="switchTab('it')" id="tab-it" class="tab-btn px-4 py-2.5 rounded-2xl glass-panel text-xs sm:text-sm font-semibold transition">💻 CNTT</button>
+                <button onclick="switchTab('edu')" id="tab-edu" class="tab-btn px-4 py-2.5 rounded-2xl glass-panel text-xs sm:text-sm font-semibold transition">🎓 Dạy &amp; Học</button>
+                <button onclick="switchTab('ai')" id="tab-ai" class="tab-btn px-4 py-2.5 rounded-2xl glass-panel text-xs sm:text-sm font-semibold transition">🤖 Phần Mềm AI</button>
+                <button onclick="switchTab('translate')" id="tab-translate" class="tab-btn px-4 py-2.5 rounded-2xl glass-panel text-xs sm:text-sm font-semibold transition">🌐 Dịch 24 Ngôn Ngữ</button>
+                <button onclick="switchTab('governance')" id="tab-governance" class="tab-btn px-4 py-2.5 rounded-2xl glass-panel text-xs sm:text-sm font-semibold transition border-emerald-400/35">🛡️ Pháp Lý &amp; Cấu Hình</button>
+            </nav>
+
+            <!-- PANEL 1: TV IPTV HLS -->
+            <section id="panel-tv" class="space-y-6">
+                <div class="glass-panel p-4 sm:p-6 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+                        <div>
+                            <h2 class="font-futuristic text-base sm:text-xl font-bold neon-text">⚡ TRUNG TÂM IPTV HLS v23.2 — DIRECT-FIRST &amp; SAFE GUARD</h2>
+                            <p class="text-xs text-white/65 mt-0.5">Phím tắt: [←/→] Đổi kênh, [F] Toàn màn hình • Mặc định fetch trực tiếp (không phụ thuộc proxy công cộng), có thể bật proxy tùy chọn trong Pháp Lý &amp; Cấu Hình.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="loadIptvOrgVietnam()" class="btn-accent px-3.5 py-1.5 rounded-xl text-xs">🇻🇳 Nạp IPTV VN</button>
+                            <button onclick="loadIptvOrgGlobal()" class="px-3.5 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/40 text-purple-200 text-xs font-semibold">🌍 Nạp IPTV Global</button>
+                            <button onclick="switchTab('tvlinks')" class="btn-gold px-3.5 py-1.5 rounded-xl text-xs">🎬 Kho Playlist M3U &amp; EPG</button>
+                            <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition">
+                                📂 Nạp .M3U
+                                <input type="file" accept=".m3u,.m3u8,.txt" class="hidden" onchange="importM3UFile(event)">
+                            </label>
+                            <button onclick="addCustomStreamPrompt()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition">➕ Dán Link</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col lg:flex-row gap-6">
+                        <div class="flex-1 flex flex-col gap-3">
+                            <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black border border-white/20 relative shadow-2xl">
+                                <video id="native-tv-player" preload="auto" class="w-full h-full object-contain bg-black tv-filter-cinema" controls autoplay playsinline></video>
+                                <div class="absolute top-3 left-3 flex flex-wrap items-center gap-2 pointer-events-none">
+                                    <span id="player-status-pill" class="px-2.5 py-1 rounded-full status-badge-live text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-current animate-ping"></span> LIVE
+                                    </span>
+                                    <span id="quality-badge" class="px-2.5 py-1 rounded-full bg-black/75 border border-white/20 text-cyan-300 text-[10px] font-mono">AUTO HD</span>
+                                </div>
+                                <div id="tv-loading-overlay" class="hidden absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center text-center p-4 gap-2">
+                                    <div class="w-9 h-9 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
+                                    <div id="tv-loading-text" class="text-sm font-semibold text-white">Đang kết nối luồng tốc độ cao...</div>
+                                    <button onclick="nextChannel()" class="mt-2 px-4 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs">⏭️ Chuyển Kênh Kế Tiếp</button>
+                                </div>
+                            </div>
+
+                            <div class="bg-black/45 p-3.5 rounded-2xl border border-white/12 flex flex-wrap items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <h3 id="current-stream-title" class="font-bold text-sm sm:text-base text-white truncate">Đang khởi tạo kênh...</h3>
+                                    <p id="current-stream-url" class="text-[11px] text-white/55 font-mono truncate max-w-lg">HLS.js Direct Stream</p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button onclick="copyCurrentStreamUrl()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">📋 Link</button>
+                                    <button onclick="cycleTvFilter()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">🎨 <span id="tv-filter-label">Cinema</span></button>
+                                    <button onclick="prevChannel()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs">⏮️</button>
+                                    <button onclick="nextChannel()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs">⏭️</button>
+                                    <button onclick="togglePiP()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">🪟 PiP</button>
+                                    <button onclick="toggleTheaterMode()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">⛶ Full</button>
+                                </div>
+                            </div>
+
+                            <div class="hidden bg-black/55 p-3 rounded-2xl border border-cyan-400/35 flex flex-wrap gap-2" id="custom-stream-box">
+                                <input id="custom-name" type="text" placeholder="Tên kênh..." class="flex-1 min-w-[140px] bg-black/60 border border-white/20 rounded-xl px-3 py-1.5 text-xs outline-none">
+                                <input id="custom-url" type="url" placeholder="Link .m3u8 hoặc .mp4..." class="flex-[2] min-w-[200px] bg-black/60 border border-white/20 rounded-xl px-3 py-1.5 text-xs outline-none">
+                                <button onclick="saveCustomStream()" class="btn-accent px-4 py-1.5 rounded-xl text-xs">Phát &amp; Lưu</button>
+                            </div>
+                        </div>
+
+                        <div class="lg:w-[410px] flex flex-col gap-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs px-1">
+                                <span class="text-white/70">Tổng kênh: <strong id="total-channels-badge" class="text-cyan-300">0</strong></span>
+                                <div class="flex items-center gap-2">
+                                    <button id="failover-btn" onclick="toggleAutoFailover()" class="text-emerald-300 hover:underline font-semibold">🛡️ Auto-Failover: ON</button>
+                                    <button onclick="deduplicateChannels()" class="text-cyan-300 hover:underline font-semibold">🧹 Lọc trùng</button>
+                                    <button onclick="exportCurrentM3U()" class="text-amber-300 hover:underline font-semibold">💾 Xuất .M3U</button>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 text-[11px]" id="channel-region-filters">
+                                <button data-chregion="ALL" onclick="setChannelRegionFilter('ALL')" class="filter-pill active-filter px-2.5 py-1 rounded-full border border-white/15">Tất cả</button>
+                                <button data-chregion="VN" onclick="setChannelRegionFilter('VN')" class="filter-pill px-2.5 py-1 rounded-full bg-white/10 border border-white/15">VN</button>
+                                <button data-chregion="INT" onclick="setChannelRegionFilter('INT')" class="filter-pill px-2.5 py-1 rounded-full bg-white/10 border border-white/15">INT</button>
+                                <button data-chregion="MOVIES" onclick="setChannelRegionFilter('MOVIES')" class="filter-pill px-2.5 py-1 rounded-full bg-white/10 border border-white/15">Phim</button>
+                                <button data-chregion="FREE-TV" onclick="setChannelRegionFilter('FREE-TV')" class="filter-pill px-2.5 py-1 rounded-full bg-white/10 border border-white/15">Free-TV</button>
+                                <button data-chregion="RECENT" onclick="setChannelRegionFilter('RECENT')" class="filter-pill px-2.5 py-1 rounded-full bg-white/10 border border-white/15">🕒 Gần đây</button>
+                            </div>
+                            <input id="channel-search" oninput="renderChannelsDebounced()" type="text" placeholder="🔍 Tìm kênh theo tên, quốc gia..." class="bg-black/55 border border-white/20 rounded-xl px-3 py-2 text-xs outline-none focus:border-cyan-400">
+                            <div id="channel-list" class="space-y-2 overflow-y-auto max-h-[420px] pr-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 2: DANH MỤC LINK KÊNH TV & KHO PLAYLIST M3U + EPG -->
+            <section id="panel-tvlinks" class="hidden space-y-5">
+                <div class="glass-panel p-5 sm:p-6 space-y-5 border-amber-300/40">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+                        <div>
+                            <h2 class="font-futuristic text-lg sm:text-2xl font-bold neon-text">🔗 DANH MỤC LINK KÊNH TV CHÍNH THỨC &amp; STREAM M3U8</h2>
+                            <p class="text-xs text-white/70 mt-1">Đã gắn nhãn trạng thái luồng: <span class="text-emerald-300 font-semibold">Live</span> • <span class="text-amber-300 font-semibold">Cần token</span> • <span class="text-sky-300 font-semibold">Mở web</span>.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <input id="tvlinks-search" oninput="renderTvLinks()" type="text" placeholder="🔍 Tìm kênh TV..." class="bg-black/55 border border-white/20 rounded-xl px-3.5 py-2 text-xs outline-none focus:border-amber-300">
+                            <button id="tvlinks-fav-btn" onclick="toggleTvLinksFav()" class="btn-gold px-3.5 py-2 rounded-xl text-xs">⭐ Yêu Thích</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/45 p-4 rounded-2xl border border-amber-300/30 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-futuristic text-sm sm:text-base font-bold text-amber-200">📡 KHO PLAYLIST M3U QUỐC TẾ, FREE-TV, ALL-IN-ONE &amp; EPG (1-CLICK LOAD)</h3>
+                                <p class="text-[11px] text-white/65">Nguồn mở iptv-org, Free-TV, All-In-One IPTV &amp; EPG XML. Nếu bị CORS, dùng nút <strong>📂 Nạp .M3U</strong> hoặc cấu hình proxy riêng.</p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 text-xs">
+                                <button onclick="loadAllCuratedPlaylists()" class="btn-accent px-3.5 py-1.5 rounded-xl">⚡ Nạp Tất Cả Playlist</button>
+                                <button onclick="loadEpgXml()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/40 text-emerald-200 font-semibold">🗓️ Tải EPG XML</button>
+                            </div>
+                        </div>
+                        <div id="curated-playlists-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+                        <div id="epg-preview-box" class="hidden bg-black/60 border border-emerald-400/30 rounded-xl p-3 text-[11px] space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-emerald-300">🗓️ Lịch phát sóng EPG (epg.io.vn)</span>
+                                <span id="epg-stats" class="font-mono text-white/70"></span>
+                            </div>
+                            <div id="epg-list" class="max-h-40 overflow-y-auto space-y-1 text-white/80"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 text-xs" id="tvlinks-filters">
+                        <button data-tvfilter="ALL" onclick="setTvLinkFilter('ALL')" class="filter-pill active-filter px-3 py-1.5 rounded-full border border-white/20">Tất cả</button>
+                        <button data-tvfilter="VN" onclick="setTvLinkFilter('VN')" class="filter-pill px-3 py-1.5 rounded-full bg-white/10 border border-white/15">🇻🇳 Việt Nam</button>
+                        <button data-tvfilter="NEWS" onclick="setTvLinkFilter('NEWS')" class="filter-pill px-3 py-1.5 rounded-full bg-white/10 border border-white/15">📰 Tin tức</button>
+                        <button data-tvfilter="SPORTS" onclick="setTvLinkFilter('SPORTS')" class="filter-pill px-3 py-1.5 rounded-full bg-white/10 border border-white/15">⚽ Thể thao</button>
+                        <button data-tvfilter="SCIENCE" onclick="setTvLinkFilter('SCIENCE')" class="filter-pill px-3 py-1.5 rounded-full bg-white/10 border border-white/15">🚀 Khoa học</button>
+                        <button data-tvfilter="STREAM" onclick="setTvLinkFilter('STREAM')" class="filter-pill px-3 py-1.5 rounded-full bg-white/10 border border-white/15">⚡ Có luồng HLS</button>
+                    </div>
+
+                    <div id="tvlinks-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- PANEL 3: HTV -->
+            <section id="panel-htv" class="hidden space-y-5">
+                <div class="glass-panel p-5 sm:p-6 space-y-5 border-sky-400/40">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+                        <div>
+                            <h2 class="font-futuristic text-lg sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-cyan-200 to-blue-400">📡 TRUNG TÂM TRUYỀN HÌNH HTV &amp; HTVC</h2>
+                            <p class="text-xs text-white/70 mt-1">Phát thử luồng HTV7 HD (<span class="text-amber-300">Cần token CDN</span>), xem lại (Catch-up) hoặc mở cổng chính thức tại <strong>htvc.com.vn</strong></p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="playHtvStream('HTV7 HD (Trực tiếp CDN-FPT)', HTV_LIVE_URL, 'token')" class="btn-htv px-4 py-2 rounded-xl text-xs">▶ Thử Phát HTV7 HD</button>
+                            <a href="https://htvc.com.vn/tivi-online/kenh-htv" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold">🌐 Mở HTVC.com.vn ↗</a>
+                        </div>
+                    </div>
+                    <div class="bg-black/45 p-3.5 rounded-2xl border border-sky-400/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="font-bold text-sky-300">🕒 Xem lại HTV7 HD (Catch-up):</span>
+                        <div class="flex flex-wrap gap-1.5" id="htv-catchup-dates"></div>
+                    </div>
+                    <div id="htv-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- PANEL 4: VTV -->
+            <section id="panel-vtv" class="hidden space-y-5">
+                <div class="glass-panel p-5 sm:p-6 space-y-5 border-red-400/40">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+                        <div>
+                            <h2 class="font-futuristic text-lg sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-amber-200 to-rose-400">🔴 TRUNG TÂM TRUYỀN HÌNH QUỐC GIA VTV (VTVgo)</h2>
+                            <p class="text-xs text-white/70 mt-1">Các kênh VTV đều được gắn nhãn <span class="text-sky-300 font-semibold">↗ Mở web</span> để phát trực tiếp bản quyền tại <strong>VTVgo</strong>.</p>
+                        </div>
+                        <a href="https://vtvgo.vn/" target="_blank" rel="noopener noreferrer" class="btn-vtv px-4 py-2 rounded-xl text-xs">🌐 Mở VTVgo.vn ↗</a>
+                    </div>
+                    <div id="vtv-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                </div>
+            </section>
+
+            <!-- PANEL 5: GLOBAL CINEMA -->
+            <section id="panel-cinema" class="hidden space-y-5">
+                <div class="glass-panel p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-end justify-between gap-3 pb-4 border-b border-white/10">
+                        <div>
+                            <h2 class="font-futuristic text-lg sm:text-2xl font-bold neon-text">🎬 THƯ VIỆN ĐIỆN ẢNH TOÀN CẦU</h2>
+                            <p class="text-xs text-white/70 mt-1">Các nền tảng xem phim &amp; giải trí bản quyền hàng đầu (có lưu Yêu thích).</p>
+                        </div>
+                        <button id="cinema-fav-toggle" onclick="toggleCinemaFavView()" class="btn-gold px-4 py-2 rounded-full text-xs">♡ YÊU THÍCH (<span id="cinema-fav-count">0</span>)</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input id="cinema-q" oninput="resetAndRenderCinemaDebounced()" type="text" placeholder="🔍 Tìm nền tảng, phim..." class="sm:col-span-2 bg-black/55 border border-white/20 rounded-xl px-3.5 py-2.5 text-xs outline-none focus:border-amber-300">
+                        <button onclick="resetCinemaFilters()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold transition">ĐẶT LẠI</button>
+                    </div>
+                    <div id="cinema-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+                </div>
+            </section>
+
+            <!-- PANELS 6-9: PORTAL GRIDS -->
+            <section id="panel-news" class="hidden space-y-4"><h2 class="font-futuristic text-xl font-bold neon-text">📰 TIN TỨC HÀNG ĐẦU</h2><div id="grid-news" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div></section>
+            <section id="panel-it" class="hidden space-y-4"><h2 class="font-futuristic text-xl font-bold neon-text">💻 CÔNG NGHỆ &amp; CNTT</h2><div id="grid-it" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div></section>
+            <section id="panel-edu" class="hidden space-y-4"><h2 class="font-futuristic text-xl font-bold neon-text">🎓 DẠY &amp; HỌC</h2><div id="grid-edu" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div></section>
+            <section id="panel-ai" class="hidden space-y-4"><h2 class="font-futuristic text-xl font-bold neon-text">🤖 PHẦN MỀM AI TRỰC TUYẾN</h2><div id="grid-ai" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div></section>
+
+            <!-- PANEL 10: TRANSLATE PRO -->
+            <section id="panel-translate" class="hidden space-y-4">
+                <div class="glass-panel p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="font-futuristic text-lg sm:text-xl font-bold neon-text">🌐 DỊCH THUẬT 24 NGÔN NGỮ &amp; VOICE</h2>
+                            <p class="text-xs text-white/70 mt-1">Ưu tiên MyMemory API → Fallback mở Web Portal (Google Translate) nếu bị rate-limit hoặc CORS.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="source-lang" class="bg-black/60 border border-white/20 rounded-xl px-3 py-2 text-xs outline-none"></select>
+                            <span class="text-cyan-300 font-bold">→</span>
+                            <select id="target-lang" class="bg-black/60 border border-white/20 rounded-xl px-3 py-2 text-xs outline-none"></select>
+                            <button onclick="executeTranslate()" class="btn-accent px-5 py-2 rounded-xl text-xs">⚡ Dịch Ngay</button>
+                            <a id="open-web-translate-btn" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold">🌐 Mở Web ↗</a>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <textarea id="translate-input" placeholder="Dán văn bản cần dịch tại đây..." class="w-full h-52 rounded-2xl bg-black/50 border border-white/15 p-4 text-sm outline-none resize-none focus:border-cyan-400"></textarea>
+                        <textarea id="translate-output" readonly placeholder="Bản dịch sẽ hiển thị tại đây..." class="w-full h-52 rounded-2xl bg-black/50 border border-white/15 p-4 text-sm text-cyan-100 outline-none resize-none"></textarea>
+                    </div>
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <span id="translate-status" class="text-xs text-emerald-300">Sẵn sàng • Multi-Provider</span>
+                        <div class="flex gap-2">
+                            <button onclick="speakTranslation()" class="btn-gold px-4 py-2 rounded-xl text-xs">▶ Đọc Bản Dịch</button>
+                            <button onclick="copyTranslation()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold">📋 Sao Chép</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 11: GOVERNANCE & NETWORK CONFIG -->
+            <section id="panel-governance" class="hidden space-y-5">
+                <div class="glass-panel p-5 sm:p-6 space-y-5">
+                    <h2 class="font-futuristic text-lg sm:text-2xl font-bold neon-text">🛡️ PHÁP LÝ, CẤU HÌNH MẠNG &amp; KIẾN TRÚC v23.2</h2>
+
+                    <div class="bg-black/45 p-4 rounded-2xl border border-cyan-400/30 space-y-3 text-xs">
+                        <h3 class="font-bold text-cyan-300 text-sm">⚙️ Cấu Hình CORS Proxy Tùy Chọn (Khuyến nghị cho Doanh Nghiệp / Smart TV)</h3>
+                        <p class="text-white/75">Mặc định <strong>v23.2</strong> chỉ gọi trực tiếp (Direct-First, timeout 8s) để tránh phụ thuộc proxy công cộng. Nếu cần tải M3U/EPG qua proxy riêng (ví dụ Cloudflare Worker), bật và nhập template có <code>{url}</code>:</p>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <label class="inline-flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="proxy-optin-toggle" class="rounded accent-cyan-400" onchange="saveProxyConfig()">
+                                <span>Cho phép dùng Proxy dự phòng</span>
+                            </label>
+                            <input id="custom-proxy-template" type="url" placeholder="https://your-worker.example.com/?url={url}" class="flex-1 min-w-[240px] bg-black/60 border border-white/20 rounded-xl px-3 py-1.5 text-xs font-mono outline-none focus:border-cyan-400" oninput="saveProxyConfig()">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+                        <div class="bg-black/45 p-4 rounded-2xl border border-white/12 space-y-2">
+                            <h3 class="font-bold text-amber-300 text-sm">📜 Tuyên Bố Bản Quyền</h3>
+                            <p class="text-white/80">Nền tảng đóng vai trò giao diện điều phối liên kết đa phương tiện hợp pháp từ HTVC, VTVgo, IPTV-org và các nền tảng phim chính thức. Không lưu trữ nội dung bản quyền trên máy chủ riêng.</p>
+                        </div>
+                        <div class="bg-black/45 p-4 rounded-2xl border border-white/12 space-y-2">
+                            <h3 class="font-bold text-cyan-300 text-sm">⚡ Nâng Cấp v23.2 Pro</h3>
+                            <p class="text-white/80">• <strong>Direct-First Fetch:</strong> Timeout 8s, bỏ mặc định gọi proxy công cộng; chỉ dùng proxy khi người dùng opt-in hoặc cấu hình Worker riêng.<br>• <strong>Empty-List Guard:</strong> Chặn lỗi chia dư khi <code>channels</code> rỗng.<br>• <strong>Safe HLS Detector:</strong> Phân tích <code>new URL(ch.url).pathname</code> thay vì regex chuỗi thô.<br>• <strong>Translate Fallback:</strong> MyMemory API + fallback liên kết dịch web khi rate-limit.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div id="toast" class="fixed bottom-5 right-5 z-50 px-5 py-3 rounded-2xl glass-panel border border-cyan-400/50 text-sm font-medium shadow-2xl translate-y-24 opacity-0 transition-all duration-300 pointer-events-none" role="status" aria-live="polite"></div>
+
+        <footer class="border-t border-white/10 bg-black/60 backdrop-blur-md py-7 text-center text-xs text-white/70 mt-10">
+            <div class="max-w-4xl mx-auto px-4 space-y-2">
+                <p class="font-futuristic text-base font-bold tracking-widest neon-text" id="footer-brand"></p>
+                <p class="font-semibold text-amber-300 tracking-[0.22em] uppercase text-xs" id="footer-author"></p>
+                <p class="text-white/50 text-[11px]">Supreme Apex Ultra v23.2 • TV Hub + HTV + VTV + IPTV Pro • © 2026</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+'use strict';
+
+const APP_CONFIG = Object.freeze({
+    brandName: 'ĐẠI ĐẾ GIẢI TRÍ KHÔNG GIAN VIỆT NAM',
+    version: 'v23.2',
+    edition: 'SUPREME APEX ULTRA HUB',
+    author: 'QUÝ PHƯỚC THỊNH',
+    quickLinks: [
+        { label: 'HTVC Online', icon: '📡', url: 'https://htvc.com.vn/', cls: 'bg-sky-600/25 hover:bg-sky-600/45 border-sky-400/50 text-sky-100' },
+        { label: 'VTVgo Live', icon: '🔴', url: 'https://vtvgo.vn/', cls: 'bg-red-600/25 hover:bg-red-600/45 border-red-400/50 text-red-100' },
+        { label: 'FPT Play', icon: '📺', url: 'https://fptplay.vn/', cls: 'bg-orange-600/25 hover:bg-orange-600/45 border-orange-400/50 text-orange-100' },
+        { label: 'YouTube', icon: '▶️', url: 'https://www.youtube.com/', cls: 'bg-rose-600/25 hover:bg-rose-600/45 border-rose-400/50 text-rose-100' },
+        { label: 'Gemini AI', icon: '✨', url: 'https://gemini.google.com/', cls: 'bg-purple-500/25 hover:bg-purple-500/45 border-purple-300/50 text-purple-100' }
+    ]
+});
+
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function getStreamStatusInfo(status) {
+    if (status === 'token') return { label: 'Cần token', icon: '🔑', cls: 'status-badge-token' };
+    if (status === 'web') return { label: 'Mở web', icon: '↗', cls: 'status-badge-web' };
+    return { label: 'Live', icon: '●', cls: 'status-badge-live' };
+}
+
+function detectStreamStatus(url, explicitStatus) {
+    if (explicitStatus) return explicitStatus;
+    if (!url) return 'web';
+    if (/[?&](t|token|sig|signature|expires)=/i.test(url)) return 'token';
+    return 'live';
+}
+
+/* Safe HLS URL detection using pathname instead of raw query/token regex */
+function isHlsStreamUrl(url) {
+    try {
+        const parsed = new URL(String(url || '').trim());
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return false;
+        const path = parsed.pathname.toLowerCase();
+        return path.endsWith('.m3u8') || path.includes('/hls/') || path.endsWith('/playlist') || path.endsWith('/master');
+    } catch (_) {
+        return false;
+    }
+}
+
+const HTV_LIVE_URL = 'https://1011154949.vnns.net/CDN-FPT/HTV7-HD-1080p/playlist.m3u8?t=fmUGxkAzuM0SdA2MfAiejzoiadrDhVzVEuvGJUYTCt+F4lsWMPTfFpgFIGLDjx73zLcfmoJG7l7ark57v9AfI4/roNvb+tI5n36yWatwC5A=';
+const HTV_CATCHUP_URL = 'https://htvc271120.cdn.vnns.io/c811fc7a0d5b6a1e3619ab5746b50ca51798788238/htv7.cat.720p.adm/playlist.m3u8';
+
+const TV_LINKS_DIRECTORY = [
+    { id: 'tvl-vtvgo', name: 'VTVgo (Đài THVN)', region: 'VN', cat: 'NEWS', web: 'https://vtvgo.vn/', stream: '', status: 'web', badge: 'Chính thức' },
+    { id: 'tvl-htvc', name: 'HTVC Online (TP.HCM)', region: 'VN', cat: 'NEWS', web: 'https://htvc.com.vn/tivi-online/kenh-htv', stream: HTV_LIVE_URL, status: 'token', badge: 'HTV7 HLS' },
+    { id: 'tvl-fpt', name: 'FPT Play TV', region: 'VN', cat: 'SPORTS', web: 'https://fptplay.vn/xem-truyen-hinh', stream: '', status: 'web', badge: 'Thể thao' },
+    { id: 'tvl-tv360', name: 'TV360 Viettel', region: 'VN', cat: 'SPORTS', web: 'https://tv360.vn/tv', stream: '', status: 'web', badge: 'Bản quyền' },
+    { id: 'tvl-dw', name: 'DW News Live HD', region: 'INT', cat: 'NEWS', web: 'https://www.dw.com/en/live-tv/s-100825', stream: 'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8', status: 'live', badge: 'HLS 24/7' },
+    { id: 'tvl-nasa', name: 'NASA TV UHD/HD', region: 'INT', cat: 'SCIENCE', web: 'https://plus.nasa.gov/', stream: 'https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8', status: 'live', badge: 'HLS 24/7' },
+    { id: 'tvl-nhk', name: 'NHK World Japan', region: 'INT', cat: 'NEWS', web: 'https://www3.nhk.or.jp/nhkworld/en/live/', stream: 'https://nhkwlive-ojp.akamaized.net/hls/live/2003459/nhkwlive-ojp-en/index.m3u8', status: 'live', badge: 'HLS 24/7' },
+    { id: 'tvl-france24', name: 'France 24 English', region: 'INT', cat: 'NEWS', web: 'https://www.france24.com/en/live', stream: 'https://stream.france24.com/en/hls/live_en.m3u8', status: 'live', badge: 'HLS 24/7' },
+    { id: 'tvl-aljazeera', name: 'Al Jazeera English', region: 'INT', cat: 'NEWS', web: 'https://www.aljazeera.com/live/', stream: 'https://live-hls-web-aje.getaj.net/AJE/index.m3u8', status: 'live', badge: 'HLS 24/7' },
+    { id: 'tvl-redbull', name: 'Red Bull TV', region: 'INT', cat: 'SPORTS', web: 'https://www.redbull.com/int-en/live', stream: 'https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8', status: 'live', badge: 'HLS Live' },
+    { id: 'tvl-euronews', name: 'Euronews Live', region: 'INT', cat: 'NEWS', web: 'https://www.euronews.com/live', stream: '', status: 'web', badge: 'Chính thức' },
+    { id: 'tvl-abc', name: 'ABC News Live', region: 'INT', cat: 'NEWS', web: 'https://abcnews.go.com/Live', stream: '', status: 'web', badge: 'Chính thức' }
+];
+
+const HTV_CHANNELS = [
+    { name: 'HTV7 HD', desc: 'Kênh Tổng hợp & Giải trí: 60 Giây, Bạn Muốn Hẹn Hò.', url: 'https://htvc.com.vn/xem-kenh-htv7-hd-256.html', img: 'https://img.hplus.com.vn/460x260/poster/2018/07/16/928755-665121-HTV7HD.png', stream: HTV_LIVE_URL, status: 'token', tag: 'HD • TOKEN' },
+    { name: 'HTV9 HD', desc: 'Kênh Thời sự - Chính luận - Văn nghệ TP.HCM.', url: 'https://htvc.com.vn/xem-kenh-htv9-hd-2667.html', img: 'https://img.hplus.com.vn/460x260/poster/2018/07/16/422430-665121-HTV9HD.png', status: 'web', tag: 'MỞ WEB' },
+    { name: 'HTV1', desc: 'Kênh Thông tin công cộng và đời sống TP.HCM.', url: 'https://htvc.com.vn/xem-kenh-htv1-2631.html', img: 'https://img.hplus.com.vn/460x260/poster/2018/07/16/185783-505482-HTV1.png', status: 'web', tag: 'MỞ WEB' },
+    { name: 'HTV2 HD (Vie Channel)', desc: 'Phim truyện, gameshow & giải trí hấp dẫn.', url: 'https://htvc.com.vn/xem-kenh-htv2-hd-2669.html', img: 'https://img.hplus.com.vn/460x260/poster/2018/06/05/904719-HTV2HD.png', status: 'web', tag: 'MỞ WEB' },
+    { name: 'HTV3', desc: 'Kênh phim truyện, gia đình và thiếu nhi.', url: 'https://htvc.com.vn/xem-kenh-htv3-2535.html', img: 'https://img.hplus.com.vn/460x260/poster/2018/06/05/750643-HTV3.png', status: 'web', tag: 'MỞ WEB' },
+    { name: 'HTV4', desc: 'Kênh Khoa giáo - Học tập & Khám phá.', url: 'https://htvc.com.vn/xem-kenh-htv-4-2528.html', img: 'https://img.hplus.com.vn/460x260/poster/2026/03/02/664017-Logo_htv4_web_fix.png', status: 'web', tag: 'MỞ WEB' },
+    { name: 'HTV5 - Bchannel', desc: 'Kênh Văn hóa Phương Đông & Đời sống.', url: 'https://htvc.com.vn/xem-kenh-htv5-bchannel-130702.html', img: 'https://img.hplus.com.vn/460x260/poster/2026/05/25/785088-Logo_htv5_web.png', status: 'web', tag: 'MỞ WEB' },
+    { name: 'HTV Thể Thao HD', desc: 'Trực tiếp bóng đá, Cúp Truyền Hình & thể thao.', url: 'https://htvc.com.vn/xem-kenh-htv-the-thao-hd-4009.html', img: 'https://img.hplus.com.vn/460x260/poster/2018/07/16/546898-111250-HTVTT.png', status: 'web', tag: 'MỞ WEB' },
+    { name: 'ANTV HD', desc: 'Kênh Truyền hình Công an Nhân dân.', url: 'https://htvc.com.vn/xem-kenh-antv-hd-73411.html', img: 'https://img.hplus.com.vn/460x260/poster/2018/06/05/524177-anninh.png', status: 'web', tag: 'MỞ WEB' },
+    { name: 'Quốc Phòng Việt Nam', desc: 'Kênh Truyền hình Quốc Phòng Việt Nam.', url: 'https://htvc.com.vn/xem-kenh-quoc-phong-viet-nam-50068.html', img: 'https://img.hplus.com.vn/460x260/poster/2018/06/04/456623-QuocPhong.png', status: 'web', tag: 'MỞ WEB' }
+];
+
+const VTV_CHANNELS = [
+    { name: 'VTV1 HD', desc: 'Thời sự - Chính luận - Tổng hợp quốc gia.', url: 'https://vtvgo.vn/channel/vtv1', color: 'from-red-600 to-rose-800', tag: 'THỜI SỰ' },
+    { name: 'VTV2 HD', desc: 'Khoa học & Giáo dục (VTVgo).', url: 'https://vtvgo.vn/channel/vtv2', img: 'https://thumb.vtvdigital.org/transform?url=https://vtvgo-next-assets.vtvdigital.vn/prod/images/channel/20260905/2026090510/c0b2ac5577-thumb-vtv2.webp&format=jpeg', color: 'from-emerald-600 to-teal-800', tag: 'KHOA GIÁO' },
+    { name: 'VTV3 HD', desc: 'Giải trí - Phim truyện - Thể thao.', url: 'https://vtvgo.vn/channel/vtv3', color: 'from-blue-600 to-indigo-800', tag: 'GIẢI TRÍ' },
+    { name: 'VTV4 HD', desc: 'Đối ngoại phục vụ kiều bào & quốc tế.', url: 'https://vtvgo.vn/channel/vtv4', color: 'from-sky-600 to-blue-800', tag: 'ĐỐI NGOẠI' },
+    { name: 'VTV5 HD', desc: 'Truyền hình tiếng dân tộc toàn quốc.', url: 'https://vtvgo.vn/channel/vtv5', color: 'from-amber-600 to-orange-800', tag: 'DÂN TỘC' },
+    { name: 'VTV5 Tây Nam Bộ', desc: 'Khu vực Đồng bằng Sông Cửu Long.', url: 'https://vtvgo.vn/channel/vtv5-tay-nam-bo', color: 'from-teal-600 to-cyan-800', tag: 'KHU VỰC' },
+    { name: 'VTV5 Tây Nguyên', desc: 'Khu vực Tây Nguyên.', url: 'https://vtvgo.vn/channel/vtv5-tay-nguyen', color: 'from-orange-600 to-red-800', tag: 'KHU VỰC' },
+    { name: 'VTV Cần Thơ', desc: 'Truyền hình Quốc gia khu vực Tây Nam Bộ.', url: 'https://vtvgo.vn/channel/vtv-can-tho', color: 'from-cyan-600 to-blue-900', tag: 'KHU VỰC' },
+    { name: 'VTV7 HD', desc: 'Truyền hình Giáo dục Quốc gia.', url: 'https://vtvgo.vn/channel/vtv7', color: 'from-pink-600 to-purple-800', tag: 'GIÁO DỤC' },
+    { name: 'VTV8 HD', desc: 'Khu vực Miền Trung - Tây Nguyên.', url: 'https://vtvgo.vn/channel/vtv8', color: 'from-violet-600 to-fuchsia-900', tag: 'KHU VỰC' },
+    { name: 'VTV9 HD', desc: 'Khu vực Nam Bộ.', url: 'https://vtvgo.vn/channel/vtv9', color: 'from-rose-600 to-amber-800', tag: 'NAM BỘ' }
+];
+
+const CURATED_PLAYLISTS = [
+    { id: 'pl-movies', group: 'iptv-org', name: 'Phim lẻ & Điện ảnh (Movies)', url: 'https://iptv-org.github.io/iptv/categories/movies.m3u', badge: 'MOVIES' },
+    { id: 'pl-series', group: 'iptv-org', name: 'Phim bộ (Series)', url: 'https://iptv-org.github.io/iptv/categories/series.m3u', badge: 'SERIES' },
+    { id: 'pl-ent', group: 'iptv-org', name: 'Giải trí tổng hợp (Entertainment)', url: 'https://iptv-org.github.io/iptv/categories/entertainment.m3u', badge: 'ENTERTAINMENT' },
+    { id: 'pl-doc', group: 'iptv-org', name: 'Phim tài liệu (Documentary)', url: 'https://iptv-org.github.io/iptv/categories/documentary.m3u', badge: 'DOCUMENTARY' },
+    { id: 'pl-anim', group: 'iptv-org', name: 'Hoạt hình (Animation)', url: 'https://iptv-org.github.io/iptv/categories/animation.m3u', badge: 'ANIMATION' },
+    { id: 'pl-classic', group: 'iptv-org', name: 'Phim cổ điển (Classic)', url: 'https://iptv-org.github.io/iptv/categories/classic.m3u', badge: 'CLASSIC' },
+    { id: 'pl-freetv', group: 'Free-TV', name: 'Playlist Free-TV Tuyển Chọn (.m3u8)', url: 'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8', badge: 'FREE-TV' },
+    { id: 'pl-aio', group: 'VN & Quốc tế', name: 'All-In-One IPTV (VN & Quốc tế)', url: 'https://raw.githubusercontent.com/khanh71/All-In-One-IPTV/main/http-iptv.m3u', badge: 'ALL-IN-ONE' },
+    { id: 'pl-epg', group: 'EPG', name: 'Lịch phát sóng (EPG XML)', url: 'https://epg.io.vn/epg.xml', badge: 'EPG XML', isEpg: true }
+];
+
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => toast.classList.add('translate-y-24', 'opacity-0'), 3200);
+}
+function isSafeHttpUrl(url) {
+    try { const u = new URL(String(url || '').trim()); return u.protocol === 'http:' || u.protocol === 'https:'; } catch (_) { return false; }
+}
+function debounce(fn, ms = 140) { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; }
+function copyText(txt, label = 'Đã sao chép link!') {
+    navigator.clipboard?.writeText(txt).then(() => showToast(`📋 ${label}`)).catch(() => showToast('⚠️ Không thể sao chép'));
+}
+
+/* ==================== DIRECT-FIRST FETCH (OPT-IN CUSTOM PROXY) ==================== */
+let proxyOptIn = false;
+let customProxyTemplate = '';
+
+function loadProxyConfig() {
+    try {
+        proxyOptIn = localStorage.getItem('ddgt_v23_proxy_optin') === '1';
+        customProxyTemplate = localStorage.getItem('ddgt_v23_proxy_tpl') || '';
+    } catch (_) {}
+    const cb = document.getElementById('proxy-optin-toggle');
+    const inp = document.getElementById('custom-proxy-template');
+    if (cb) cb.checked = proxyOptIn;
+    if (inp) inp.value = customProxyTemplate;
+    const badge = document.getElementById('live-sync-status');
+    if (badge) badge.textContent = proxyOptIn && customProxyTemplate ? 'PROXY-OPTIN' : 'DIRECT-FIRST';
+}
+
+function saveProxyConfig() {
+    const cb = document.getElementById('proxy-optin-toggle');
+    const inp = document.getElementById('custom-proxy-template');
+    proxyOptIn = Boolean(cb?.checked);
+    customProxyTemplate = (inp?.value || '').trim();
+    try {
+        localStorage.setItem('ddgt_v23_proxy_optin', proxyOptIn ? '1' : '0');
+        localStorage.setItem('ddgt_v23_proxy_tpl', customProxyTemplate);
+    } catch (_) {}
+    const badge = document.getElementById('live-sync-status');
+    if (badge) badge.textContent = proxyOptIn && customProxyTemplate ? 'PROXY-OPTIN' : 'DIRECT-FIRST';
+}
+
+async function fetchWithTimeout(url, timeoutMs = 8000) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+        const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.text();
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+async function fetchWithCorsFallback(url) {
+    try {
+        return await fetchWithTimeout(url, 8000);
+    } catch (directErr) {
+        if (proxyOptIn && customProxyTemplate) {
+            const candidate = customProxyTemplate.includes('{url}')
+                ? customProxyTemplate.replace('{url}', encodeURIComponent(url))
+                : `${customProxyTemplate}${encodeURIComponent(url)}`;
+            if (isSafeHttpUrl(candidate)) return await fetchWithTimeout(candidate, 10000);
+        }
+        throw directErr;
+    }
+}
+
+let favTvIds = new Set();
+function loadFavs() {
+    try {
+        const raw = JSON.parse(localStorage.getItem('ddgt_v23_fav_tv') || '[]');
+        if (Array.isArray(raw)) favTvIds = new Set(raw);
+    } catch (_) {}
+    updateFavBadge();
+}
+function toggleTvFav(id) {
+    if (favTvIds.has(id)) favTvIds.delete(id); else favTvIds.add(id);
+    try { localStorage.setItem('ddgt_v23_fav_tv', JSON.stringify([...favTvIds])); } catch (_) {}
+    updateFavBadge();
+    renderTvLinks();
+}
+function updateFavBadge() {
+    const el = document.getElementById('fav-count-badge');
+    if (el) el.textContent = String(favTvIds.size);
+}
+
+let recentChannelIds = [], autoFailoverEnabled = true, channelRegionFilter = 'ALL';
+function loadRecentChannels() {
+    try {
+        const raw = JSON.parse(localStorage.getItem('ddgt_v23_recent_tv') || '[]');
+        if (Array.isArray(raw)) recentChannelIds = raw.slice(0, 12);
+    } catch (_) {}
+}
+function recordRecentChannel(id) {
+    recentChannelIds = [id, ...recentChannelIds.filter(x => x !== id)].slice(0, 12);
+    try { localStorage.setItem('ddgt_v23_recent_tv', JSON.stringify(recentChannelIds)); } catch (_) {}
+}
+function setChannelRegionFilter(region) {
+    channelRegionFilter = region;
+    document.querySelectorAll('[data-chregion]').forEach(b => b.classList.toggle('active-filter', b.dataset.chregion === region));
+    renderChannels();
+}
+function toggleAutoFailover() {
+    autoFailoverEnabled = !autoFailoverEnabled;
+    const el = document.getElementById('failover-btn');
+    if (el) el.textContent = autoFailoverEnabled ? '🛡️ Auto-Failover: ON' : '🛡️ Auto-Failover: OFF';
+    showToast(autoFailoverEnabled ? '🛡️ Đã bật tự động chuyển luồng khi lỗi' : '⏸️ Đã tắt Auto-Failover');
+}
+function deduplicateChannels() {
+    const seen = new Set();
+    channels = channels.filter(c => {
+        const key = (c.url || '').trim();
+        if (!key || seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
+    renderChannels();
+    showToast(`🧹 Đã lọc trùng, còn ${channels.length} kênh sạch.`);
+}
+
+const THEME_META = {
+    'surreal-diamond': { label: 'Kim Cương Siêu Thực', colors: ['#e9c987', '#00f0ff', '#a855f7'], speed: 0.4 },
+    'cyber-nebula': { label: 'Tinh Vân Lượng Tử', colors: ['#00f0ff', '#a855f7', '#ff2e93'], speed: 0.45 },
+    'royal-gold': { label: 'Đế Chế Hoàng Kim', colors: ['#ffd700', '#f59e0b', '#fff5c0'], speed: 0.25 },
+    'emerald-quantum': { label: 'Ngọc Lục Bảo Vũ Trụ', colors: ['#10b981', '#00ffc8', '#6ee7b7'], speed: 0.55 },
+    'crimson-nova': { label: 'Huyết Phượng Hoàng', colors: ['#ff2a5f', '#ff7b00', '#ffd166'], speed: 0.42 },
+    'arctic-holo': { label: 'Băng Tinh Pha Lê', colors: ['#38bdf8', '#e0f2fe', '#818cf8'], speed: 0.3 },
+    'amethyst-void': { label: 'Thạch Anh Tím', colors: ['#c084fc', '#f472b6', '#38bdf8'], speed: 0.36 },
+    'solar-plasma': { label: 'Nhật Thực', colors: ['#ff6b00', '#ff007f', '#ffe600'], speed: 0.62 }
+};
+let activeThemeKey = 'surreal-diamond';
+function setTheme(themeName, silent = false) {
+    if (!THEME_META[themeName]) themeName = 'surreal-diamond';
+    activeThemeKey = themeName;
+    if (themeName === 'surreal-diamond') document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', themeName);
+    document.querySelectorAll('[data-theme-btn]').forEach(btn => btn.classList.toggle('active-theme', btn.dataset.themeBtn === themeName));
+    try { localStorage.setItem('ddgt_v23_theme', themeName); } catch (_) {}
+    if (!silent) showToast(`👑 ${THEME_META[themeName].label}`);
+}
+
+function applyBrandConfig() {
+    document.getElementById('topbar-brand').innerHTML = `${escapeHtml(APP_CONFIG.brandName)} <span class="text-cyan-300">${escapeHtml(APP_CONFIG.version)}</span> • <span class="text-amber-300">${escapeHtml(APP_CONFIG.author)}</span>`;
+    document.getElementById('hero-eyebrow').innerHTML = `✦ ${escapeHtml(APP_CONFIG.edition)} ${escapeHtml(APP_CONFIG.version)} • <span class="text-amber-300">${escapeHtml(APP_CONFIG.author)}</span> ✦`;
+    document.getElementById('hero-title').textContent = APP_CONFIG.brandName;
+    document.getElementById('footer-brand').textContent = `${APP_CONFIG.brandName} — ${APP_CONFIG.edition} ${APP_CONFIG.version}`;
+    document.getElementById('footer-author').textContent = `✦ TÁC GIẢ: ${APP_CONFIG.author} ✦`;
+    document.getElementById('quick-links-bar').innerHTML = APP_CONFIG.quickLinks.map(item =>
+        `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-bold transition shadow-md ${item.cls}">${item.icon} ${escapeHtml(item.label)}</a>`
+    ).join('');
+}
+
+function switchTab(tab) {
+    const allTabs = ['tv', 'tvlinks', 'htv', 'vtv', 'cinema', 'news', 'it', 'edu', 'ai', 'translate', 'governance'];
+    allTabs.forEach(t => {
+        document.getElementById(`panel-${t}`)?.classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        if (!btn) return;
+        btn.classList.remove('active', 'active-gold', 'active-htv', 'active-vtv');
+        if (t === tab) {
+            if (t === 'cinema' || t === 'tvlinks') btn.classList.add('active-gold');
+            else if (t === 'htv') btn.classList.add('active-htv');
+            else if (t === 'vtv') btn.classList.add('active-vtv');
+            else btn.classList.add('active');
+        }
+    });
+}
+
+let tvLinkFilter = 'ALL', tvLinkOnlyFav = false;
+function setTvLinkFilter(f) { tvLinkFilter = f; document.querySelectorAll('[data-tvfilter]').forEach(b => b.classList.toggle('active-filter', b.dataset.tvfilter === f)); renderTvLinks(); }
+function toggleTvLinksFav() { tvLinkOnlyFav = !tvLinkOnlyFav; document.getElementById('tvlinks-fav-btn').classList.toggle('ring-2', tvLinkOnlyFav); renderTvLinks(); }
+function renderTvLinks() {
+    const q = (document.getElementById('tvlinks-search')?.value || '').trim().toLowerCase();
+    const list = TV_LINKS_DIRECTORY.filter(it => {
+        if (tvLinkOnlyFav && !favTvIds.has(it.id)) return false;
+        if (tvLinkFilter === 'VN' && it.region !== 'VN') return false;
+        if (tvLinkFilter === 'NEWS' && it.cat !== 'NEWS') return false;
+        if (tvLinkFilter === 'SPORTS' && it.cat !== 'SPORTS') return false;
+        if (tvLinkFilter === 'SCIENCE' && it.cat !== 'SCIENCE') return false;
+        if (tvLinkFilter === 'STREAM' && !it.stream) return false;
+        return !q || `${it.name} ${it.region} ${it.cat}`.toLowerCase().includes(q);
+    });
+    const grid = document.getElementById('tvlinks-grid');
+    grid.innerHTML = list.map(it => {
+        const isFav = favTvIds.has(it.id);
+        const st = getStreamStatusInfo(detectStreamStatus(it.stream, it.status));
+        return `
+        <div class="glass-panel glass-card-3d p-4 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+                <div class="space-y-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-200 text-[10px] font-bold">${escapeHtml(it.region)} • ${escapeHtml(it.badge)}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${st.cls}">${st.icon} ${st.label}</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-white">${escapeHtml(it.name)}</h3>
+                </div>
+                <button onclick="toggleTvFav('${escapeHtml(it.id)}')" class="px-2.5 py-1 rounded-lg border text-xs ${isFav ? 'bg-amber-400/25 border-amber-300 text-amber-200' : 'bg-white/5 border-white/15 text-white/60'}">${isFav ? '★' : '☆'}</button>
+            </div>
+            <p class="text-[11px] font-mono text-white/50 truncate">${escapeHtml(it.stream || it.web)}</p>
+            <div class="flex flex-wrap gap-2 mt-auto">
+                ${it.stream ? `<button data-action="play-tvlink" data-id="${escapeHtml(it.id)}" class="btn-accent flex-1 py-2 rounded-xl text-xs">▶ Phát HLS</button>` : ''}
+                <a href="${escapeHtml(it.web)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold">Mở Web ↗</a>
+                <button data-action="copy-tvlink" data-id="${escapeHtml(it.id)}" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs">📋</button>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function renderHtvGrid() {
+    const dates = ['19.12', '20.12', '21.12', '22.12', '23.12', '24.12', '25.12'];
+    document.getElementById('htv-catchup-dates').innerHTML = dates.map(d =>
+        `<button onclick="playHtvStream('HTV7 HD (Xem lại ${d})', HTV_CATCHUP_URL, 'token')" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/40 border border-sky-400/30 font-mono">${d}</button>`
+    ).join('');
+    document.getElementById('htv-grid').innerHTML = HTV_CHANNELS.map(ch => {
+        const st = getStreamStatusInfo(ch.status || (ch.stream ? 'token' : 'web'));
+        return `
+        <div class="glass-panel glass-card-3d p-3.5 flex flex-col gap-3">
+            <div class="relative overflow-hidden rounded-xl border border-white/10">
+                <img src="${escapeHtml(ch.img)}" alt="${escapeHtml(ch.name)}" loading="lazy" class="channel-tile-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="hidden aspect-video items-center justify-center bg-gradient-to-br from-sky-700 to-blue-950 font-futuristic text-xl font-black text-white">${escapeHtml(ch.name)}</div>
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${st.cls}">${st.icon} ${st.label}</span>
+            </div>
+            <div class="flex-1"><h3 class="text-sm font-bold text-white">${escapeHtml(ch.name)}</h3><p class="text-[11px] text-white/65 mt-1 line-clamp-2">${escapeHtml(ch.desc)}</p></div>
+            <div class="flex gap-2 mt-auto">
+                ${ch.stream ? `<button onclick="playHtvStream('${escapeHtml(ch.name)}', HTV_LIVE_URL, 'token')" class="btn-htv flex-1 py-2 rounded-xl text-xs">▶ Phát HLS</button>` : ''}
+                <a href="${escapeHtml(ch.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold">Xem HTVC ↗</a>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function playHtvStream(name, url, status) {
+    switchTab('tv');
+    const id = 'htv-' + Date.now();
+    channels.unshift({ id, region: 'VN', category: 'ENTERTAINMENT', name, url, desc: status === 'token' ? 'Luồng có token CDN (có thể hết hạn)' : 'Luồng trực tiếp', status: detectStreamStatus(url, status) });
+    renderChannels();
+    playChannelById(id);
+    showToast(`📡 Đang nạp luồng ${name}...`);
+}
+
+function renderVtvGrid() {
+    document.getElementById('vtv-grid').innerHTML = VTV_CHANNELS.map(ch => `
+        <div class="glass-panel glass-card-3d p-3.5 flex flex-col gap-3">
+            <div class="relative overflow-hidden rounded-xl border border-white/10">
+                ${ch.img
+                    ? `<img src="${escapeHtml(ch.img)}" alt="${escapeHtml(ch.name)}" loading="lazy" class="channel-tile-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="hidden aspect-video items-center justify-center bg-gradient-to-br ${ch.color} font-futuristic text-2xl font-black text-white">${escapeHtml(ch.name)}</div>`
+                    : `<div class="aspect-video flex items-center justify-center bg-gradient-to-br ${ch.color} font-futuristic text-2xl font-black text-white shadow-inner">${escapeHtml(ch.name)}</div>`
+                }
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full status-badge-web text-[10px] font-bold">↗ Mở web</span>
+            </div>
+            <div class="flex-1"><h3 class="text-sm font-bold text-white">${escapeHtml(ch.name)}</h3><p class="text-[11px] text-white/65 mt-1">${escapeHtml(ch.desc)}</p></div>
+            <a href="${escapeHtml(ch.url)}" target="_blank" rel="noopener noreferrer" class="btn-vtv text-center py-2 rounded-xl text-xs">🔴 Xem Trực Tiếp (VTVgo) ↗</a>
+        </div>
+    `).join('');
+}
+
+function initAmbientCanvas() {
+    const canvas = document.getElementById('ambient-bg-canvas'); if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: true }); let w = 0, h = 0;
+    const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
+    resize(); window.addEventListener('resize', debounce(resize, 150));
+    const pts = Array.from({ length: 36 }, (_, i) => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.8 + 0.8, vx: (Math.random() - 0.5) * 0.8, vy: (Math.random() - 0.5) * 0.8, c: i % 3 }));
+    let last = performance.now(), frames = 0;
+    const fpsEl = document.getElementById('fps-badge');
+    const loop = (now) => {
+        frames++; if (now - last >= 1000) { if (fpsEl) fpsEl.textContent = `${Math.min(144, frames)} FPS`; frames = 0; last = now; }
+        if (!document.hidden) {
+            const meta = THEME_META[activeThemeKey] || THEME_META['surreal-diamond'];
+            ctx.clearRect(0, 0, w, h);
+            for (const p of pts) {
+                p.x += p.vx * meta.speed; p.y += p.vy * meta.speed;
+                if (p.x < 0) p.x = w; if (p.x > w) p.x = 0; if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = meta.colors[p.c]; ctx.globalAlpha = 0.45; ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+}
+
+function animateMulticolorLotus(id) {
+    const c = document.getElementById(id); if (!c) return;
+    const ctx = c.getContext('2d'), w = c.width, h = c.height, cx = w / 2, cy = h * 0.72; let t = 0;
+    function petal(ang, len, wid, hue) {
+        ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+        const g = ctx.createLinearGradient(0, 0, 0, -len);
+        g.addColorStop(0, `hsla(${hue % 360},90%,40%,0.85)`); g.addColorStop(1, `hsla(${(hue + 40) % 360},100%,80%,0.95)`);
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.bezierCurveTo(-wid, -len * 0.35, -wid * 0.85, -len * 0.8, 0, -len); ctx.bezierCurveTo(wid * 0.85, -len * 0.8, wid, -len * 0.35, 0, 0);
+        ctx.fillStyle = g; ctx.fill(); ctx.restore();
+    }
+    const draw = () => {
+        if (!document.hidden) {
+            ctx.clearRect(0, 0, w, h);
+            const bloom = Math.pow((Math.sin(t * 0.02 - Math.PI / 2) + 1) / 2, 0.8), hb = (t * 0.9) % 360;
+            for (let i = 0; i < 6; i++) petal(((i / 5) - 0.5) * (0.35 + bloom * 2.1), 44 + bloom * 15, 13 + bloom * 5, hb + i * 48);
+            for (let i = 0; i < 5; i++) petal(((i / 4) - 0.5) * (0.2 + bloom * 1.4), 50 + bloom * 10, 12 + bloom * 4, hb + 120 + i * 52);
+            petal(0, 56, 13, hb + 300); t++;
+        }
+        requestAnimationFrame(draw);
+    };
+    draw();
+}
+
+function animateFlag(id) {
+    const c = document.getElementById(id); if (!c) return;
+    const ctx = c.getContext('2d'), w = c.width, h = c.height; let t = 0;
+    const draw = () => {
+        if (!document.hidden) {
+            ctx.clearRect(0, 0, w, h);
+            for (let x = 0; x < w; x += 3) {
+                const wave = Math.sin(x * 0.055 - t) * (3 + (x / w) * 6), shade = Math.cos(x * 0.055 - t) * 26;
+                ctx.fillStyle = `rgb(${Math.min(255, Math.max(150, 218 + shade))},${Math.min(60, Math.max(10, 37 + shade * 0.3))},29)`;
+                ctx.fillRect(x, 8 + wave * 0.45, 4, h - 16);
+            }
+            let rot = Math.PI / 2 * 3, step = Math.PI / 5, cx = w / 2, cy = h / 2 + Math.sin(cx * 0.055 - t) * 1.35;
+            ctx.beginPath(); ctx.moveTo(cx, cy - 22);
+            for (let i = 0; i < 5; i++) { ctx.lineTo(cx + Math.cos(rot) * 22, cy + Math.sin(rot) * 22); rot += step; ctx.lineTo(cx + Math.cos(rot) * 8.5, cy + Math.sin(rot) * 8.5); rot += step; }
+            ctx.closePath(); ctx.fillStyle = '#FFDE00'; ctx.fill(); t += 0.055;
+        }
+        requestAnimationFrame(draw);
+    };
+    draw();
+}
+
+const cities = [{ name: 'Hà Nội', tz: 'Asia/Ho_Chi_Minh' }, { name: 'TP.HCM', tz: 'Asia/Ho_Chi_Minh' }, { name: 'Tokyo', tz: 'Asia/Tokyo' }, { name: 'Seoul', tz: 'Asia/Seoul' }, { name: 'London', tz: 'Europe/London' }, { name: 'New York', tz: 'America/New_York' }, { name: 'Paris', tz: 'Europe/Paris' }];
+function updateWorldClock() {
+    if (document.hidden) return;
+    const el = document.getElementById('world-clock-ticker'); if (!el) return;
+    const now = new Date();
+    const row = cities.map(c => `<span class="inline-flex items-center gap-1.5 whitespace-nowrap"><strong class="text-amber-300">${escapeHtml(c.name)}:</strong><span class="font-mono text-white">${now.toLocaleTimeString('vi-VN', { timeZone: c.tz, hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span></span>`).join('<span class="text-white/25 mx-2">|</span>');
+    el.innerHTML = `${row}<span class="text-amber-300/60 mx-4">✦</span>${row}`;
+}
+setInterval(updateWorldClock, 1000); updateWorldClock();
+
+let channels = [
+    { id: 'prio-1', region: 'INT', name: '★ Sintel Cinema 4K (HLS)', url: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8', desc: 'Phim điện ảnh HLS siêu mượt', status: 'live' },
+    { id: 'prio-2', region: 'EU', name: '★ DW News Live HD', url: 'https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8', desc: 'Tin tức trực tiếp 24/7', status: 'live' },
+    { id: 'prio-3', region: 'US', name: '★ NASA TV UHD/HD', url: 'https://ntv1.akamaized.net/hls/live/2014075/NASA-NTV1-HLS/master.m3u8', desc: 'Khoa học & Không gian', status: 'live' },
+    { id: 'prio-4', region: 'JP', name: '★ NHK World Japan HD', url: 'https://nhkwlive-ojp.akamaized.net/hls/live/2003459/nhkwlive-ojp-en/index.m3u8', desc: 'Văn hóa & Tin tức Nhật', status: 'live' },
+    { id: 'prio-5', region: 'UK', name: '★ Mux Adaptive Live', url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8', desc: 'Luồng Adaptive thử nghiệm', status: 'live' },
+    { id: 'prio-htv7', region: 'VN', name: '📡 HTV7 HD (CDN-FPT)', url: HTV_LIVE_URL, desc: 'Luồng HTV7 HD (Token CDN)', status: 'token' }
+];
+let currentChannelIndex = 0, hls = null, filterIdx = 0;
+const TV_FILTERS = [
+    { cls: 'tv-filter-cinema', label: 'Cinema' },
+    { cls: 'tv-filter-vivid', label: 'Vivid' },
+    { cls: 'tv-filter-hdr', label: 'HDR' }
+];
+function cycleTvFilter() {
+    filterIdx = (filterIdx + 1) % TV_FILTERS.length;
+    const v = document.getElementById('native-tv-player');
+    TV_FILTERS.forEach(f => v.classList.remove(f.cls));
+    v.classList.add(TV_FILTERS[filterIdx].cls);
+    document.getElementById('tv-filter-label').textContent = TV_FILTERS[filterIdx].label;
+    showToast(`🎨 Chế độ hình ảnh: ${TV_FILTERS[filterIdx].label}`);
+}
+function copyCurrentStreamUrl() { const ch = channels[currentChannelIndex]; if (ch?.url) copyText(ch.url, `Đã sao chép link ${ch.name}`); }
+function exportCurrentM3U() {
+    if (!channels.length) return showToast('⚠️ Danh sách kênh đang trống.');
+    const lines = ['#EXTM3U'];
+    channels.slice(0, 500).forEach(c => lines.push(`#EXTINF:-1 tvg-name="${String(c.name).replace(/"/g, '')}",${c.name}\n${c.url}`));
+    const blob = new Blob([lines.join('\n')], { type: 'audio/x-mpegurl' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'dai-de-tv-v23-2.m3u'; a.click();
+    showToast('💾 Đã xuất danh sách dai-de-tv-v23-2.m3u');
+}
+function renderChannels() {
+    const q = (document.getElementById('channel-search')?.value || '').trim().toLowerCase();
+    const list = channels.filter(c => {
+        if (channelRegionFilter === 'RECENT' && !recentChannelIds.includes(c.id)) return false;
+        if (channelRegionFilter !== 'ALL' && channelRegionFilter !== 'RECENT' && c.region !== channelRegionFilter) return false;
+        return !q || c.name.toLowerCase().includes(q) || (c.desc || '').toLowerCase().includes(q);
+    });
+    document.getElementById('total-channels-badge').textContent = `${channels.length} Kênh`;
+    if (!list.length) {
+        document.getElementById('channel-list').innerHTML = `<div class="text-center py-8 text-xs text-white/55">Không có kênh nào khớp bộ lọc.</div>`;
+        return;
+    }
+    document.getElementById('channel-list').innerHTML = list.slice(0, 180).map(c => {
+        const st = getStreamStatusInfo(detectStreamStatus(c.url, c.status));
+        return `
+        <button onclick="playChannelById('${escapeHtml(c.id)}')" class="w-full text-left p-2.5 rounded-xl border transition flex items-center justify-between gap-2 ${channels[currentChannelIndex]?.id === c.id ? 'bg-cyan-500/20 border-cyan-400/70' : 'bg-white/5 hover:bg-white/15 border-white/10'}">
+            <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${escapeHtml(c.name)}</div>
+                <div class="text-[10px] text-white/55 truncate flex items-center gap-1.5 mt-0.5">
+                    <span class="px-1.5 py-0.2 rounded ${st.cls} text-[9px] font-bold">${st.icon} ${st.label}</span>
+                    <span>${escapeHtml(c.desc || 'Trực tiếp HLS')}</span>
+                </div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-white/10 text-cyan-300 text-[10px] font-bold shrink-0">${escapeHtml(c.region)}</span>
+        </button>`;
+    }).join('');
+}
+const renderChannelsDebounced = debounce(renderChannels, 120);
+function playChannelById(id) {
+    if (!channels.length) return;
+    const idx = channels.findIndex(c => c.id === id); if (idx === -1) return;
+    currentChannelIndex = idx; const ch = channels[idx]; recordRecentChannel(ch.id);
+    const st = getStreamStatusInfo(detectStreamStatus(ch.url, ch.status));
+    const pill = document.getElementById('player-status-pill');
+    if (pill) {
+        pill.className = `px-2.5 py-1 rounded-full ${st.cls} text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5`;
+        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-current ${st.label === 'Live' ? 'animate-ping' : ''}"></span> ${st.label}`;
+    }
+    const video = document.getElementById('native-tv-player'), overlay = document.getElementById('tv-loading-overlay');
+    document.getElementById('current-stream-title').textContent = ch.name;
+    document.getElementById('current-stream-url').textContent = ch.url;
+    document.getElementById('tv-loading-text').textContent = 'Đang kết nối luồng tốc độ cao...';
+    overlay.classList.remove('hidden');
+    if (hls) { try { hls.destroy(); } catch (_) {} hls = null; }
+    if (window.Hls && Hls.isSupported() && isHlsStreamUrl(ch.url)) {
+        hls = new Hls({ enableWorker: true, lowLatencyMode: true });
+        hls.loadSource(ch.url); hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => { overlay.classList.add('hidden'); video.play().catch(() => {}); });
+        hls.on(Hls.Events.ERROR, (_, d) => {
+            if (d.fatal) {
+                const reason = detectStreamStatus(ch.url, ch.status) === 'token'
+                    ? 'Token CDN của kênh đã hết hạn hoặc bị chặn hotlink (không phải lỗi app).'
+                    : 'Luồng CDN phản hồi lỗi hoặc chặn CORS.';
+                document.getElementById('tv-loading-text').textContent = `${reason} Đang chuyển kênh dự phòng...`;
+                if (autoFailoverEnabled && channels.length > 1) {
+                    clearTimeout(window._failoverTimer);
+                    window._failoverTimer = setTimeout(() => nextChannel(), 1800);
+                }
+            }
+        });
+    } else {
+        video.src = ch.url; video.oncanplay = () => overlay.classList.add('hidden'); video.play().catch(() => {});
+    }
+    renderChannels();
+}
+function nextChannel() {
+    if (!channels.length) return;
+    playChannelById(channels[(currentChannelIndex + 1) % channels.length].id);
+}
+function prevChannel() {
+    if (!channels.length) return;
+    playChannelById(channels[(currentChannelIndex - 1 + channels.length) % channels.length].id);
+}
+function togglePiP() { const v = document.getElementById('native-tv-player'); if (document.pictureInPictureElement) document.exitPictureInPicture(); else v.requestPictureInPicture?.(); }
+function toggleTheaterMode() { document.getElementById('native-tv-player').requestFullscreen?.(); }
+function addCustomStreamPrompt() { document.getElementById('custom-stream-box').classList.toggle('hidden'); }
+function saveCustomStream() {
+    const name = document.getElementById('custom-name').value.trim(), url = document.getElementById('custom-url').value.trim();
+    if (!name || !isSafeHttpUrl(url)) return showToast('⚠️ Nhập tên và URL hợp lệ!');
+    const ch = { id: 'c-' + Date.now(), region: 'VN', name, url, desc: 'Kênh cá nhân', status: detectStreamStatus(url) };
+    channels.unshift(ch); document.getElementById('custom-stream-box').classList.add('hidden'); playChannelById(ch.id);
+}
+function parseM3UText(txt, region = 'INT') {
+    const lines = txt.split(/\r?\n/); let meta = null, added = 0;
+    for (const raw of lines) {
+        const line = raw.trim();
+        if (line.startsWith('#EXTINF:')) meta = line.split(',').slice(1).join(',').trim() || 'Kênh Live';
+        else if (meta && isSafeHttpUrl(line)) {
+            channels.push({ id: `m-${region}-${Date.now()}-${added++}`, region, name: meta, url: line, desc: 'Playlist M3U', status: detectStreamStatus(line) });
+            meta = null;
+        }
+    }
+    return added;
+}
+function importM3UFile(e) {
+    const f = e.target.files?.[0]; if (!f) return;
+    f.text().then(txt => { const n = parseM3UText(txt, 'M3U'); renderChannels(); showToast(`📂 Đã nạp ${n} kênh!`); });
+}
+async function loadIptvOrgVietnam() {
+    showToast('🇻🇳 Đang tải IPTV Việt Nam (Direct-First)...');
+    try {
+        const txt = await fetchWithCorsFallback('https://iptv-org.github.io/iptv/countries/vn.m3u');
+        const n = parseM3UText(txt, 'VN');
+        renderChannels(); showToast(`✅ Đã nạp ${n} kênh VN!`);
+    } catch (_) { showToast('⚠️ Bị chặn CORS/Mạng. Hãy dùng 📂 Nạp .M3U hoặc bật Proxy riêng trong Pháp Lý.'); }
+}
+async function loadIptvOrgGlobal() {
+    showToast('🌍 Đang tải IPTV Quốc tế (Direct-First)...');
+    try {
+        const txt = (await fetchWithCorsFallback('https://iptv-org.github.io/iptv/index.m3u')).split('\n').slice(0, 900).join('\n');
+        const n = parseM3UText(txt, 'GLB');
+        renderChannels(); showToast(`✅ Đã nạp ${n} kênh Quốc tế!`);
+    } catch (_) { showToast('⚠️ Bị chặn CORS/Mạng. Hãy dùng 📂 Nạp .M3U hoặc bật Proxy riêng trong Pháp Lý.'); }
+}
+
+function renderCuratedPlaylists() {
+    const grid = document.getElementById('curated-playlists-grid'); if (!grid) return;
+    grid.innerHTML = CURATED_PLAYLISTS.map(pl => `
+        <div class="bg-white/5 border border-white/12 rounded-xl p-3 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-300/35 text-amber-200 text-[10px] font-bold">${escapeHtml(pl.badge)}</span>
+                <span class="text-[10px] text-white/50 font-mono">${escapeHtml(pl.group)}</span>
+            </div>
+            <div class="font-bold text-white text-xs">${escapeHtml(pl.name)}</div>
+            <div class="text-[10px] font-mono text-white/45 truncate">${escapeHtml(pl.url)}</div>
+            <div class="flex gap-1.5 mt-auto pt-1">
+                ${pl.isEpg
+                    ? `<button onclick="loadEpgXml()" class="btn-accent flex-1 py-1.5 rounded-lg text-[11px]">🗓️ Nạp EPG</button>`
+                    : `<button data-action="load-pl" data-url="${escapeHtml(pl.url)}" data-badge="${escapeHtml(pl.badge)}" data-name="${escapeHtml(pl.name)}" class="btn-accent flex-1 py-1.5 rounded-lg text-[11px]">▶ Nạp &amp; Xem</button>`
+                }
+                <button data-action="copy-pl" data-url="${escapeHtml(pl.url)}" data-badge="${escapeHtml(pl.badge)}" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px]">📋</button>
+            </div>
+        </div>
+    `).join('');
+}
+async function loadPlaylistByUrl(url, badge, label) {
+    showToast(`📡 Đang nạp ${label}...`);
+    try {
+        const text = await fetchWithCorsFallback(url);
+        const added = parseM3UText(text, badge);
+        renderChannels(); switchTab('tv');
+        showToast(`✅ Đã nạp ${added} kênh từ ${label}!`);
+    } catch (_) {
+        showToast(`⚠️ Không thể tải trực tiếp ${label}. Dùng 📂 Nạp .M3U hoặc Proxy riêng.`);
+    }
+}
+async function loadAllCuratedPlaylists() {
+    let total = 0;
+    const m3uList = CURATED_PLAYLISTS.filter(p => !p.isEpg);
+    showToast(`⚡ Đang nạp ${m3uList.length} playlist...`);
+    for (const pl of m3uList) {
+        try { total += parseM3UText(await fetchWithCorsFallback(pl.url), pl.badge); } catch (_) {}
+    }
+    renderChannels(); switchTab('tv');
+    showToast(total ? `✅ Đã nạp tổng cộng ${total} kênh!` : '⚠️ Bị chặn CORS/Mạng. Dùng 📂 Nạp .M3U hoặc Proxy riêng.');
+}
+async function loadEpgXml() {
+    const box = document.getElementById('epg-preview-box'), stats = document.getElementById('epg-stats'), list = document.getElementById('epg-list');
+    box.classList.remove('hidden'); stats.textContent = 'Đang tải...'; list.innerHTML = '';
+    try {
+        const xmlText = await fetchWithCorsFallback('https://epg.io.vn/epg.xml');
+        const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+        const programmes = [...doc.querySelectorAll('programme')];
+        stats.textContent = `${programmes.length} chương trình`;
+        list.innerHTML = programmes.slice(0, 40).map(p => {
+            const ch = escapeHtml(p.getAttribute('channel') || '');
+            const start = escapeHtml((p.getAttribute('start') || '').slice(0, 12));
+            const title = escapeHtml(p.querySelector('title')?.textContent || 'Chương trình');
+            return `<div class="flex justify-between gap-2 border-b border-white/5 pb-1"><span class="truncate"><strong class="text-cyan-300">[${ch}]</strong> ${title}</span><span class="font-mono text-white/50 shrink-0">${start}</span></div>`;
+        }).join('') || '<div class="text-white/60">Không tìm thấy thẻ &lt;programme&gt;.</div>';
+        showToast(`🗓️ Đã nạp EPG (${programmes.length} chương trình)`);
+    } catch (_) {
+        stats.textContent = 'Lỗi CORS/Mạng';
+        list.innerHTML = '<div class="text-amber-200">Không thể đọc trực tiếp epg.io.vn/epg.xml do chính sách CORS hoặc mạng.</div>';
+    }
+}
+
+/* ==================== AUDIO 3D DSP ==================== */
+let audioCtx, analyser, bassFilter, midFilter, trebleFilter, masterGain, stereoPanner, spatialLfo, spatialLfoGain;
+let localMediaSource = null, localAudioObjectUrl = null;
+let synthPlaying = false, synthInterval = null, spatialEnabled = false;
+
+function initAudio() {
+    if (audioCtx) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = audioCtx.createAnalyser(); analyser.fftSize = 128;
+
+    bassFilter = audioCtx.createBiquadFilter(); bassFilter.type = 'lowshelf'; bassFilter.frequency.value = 60;
+    midFilter = audioCtx.createBiquadFilter(); midFilter.type = 'peaking'; midFilter.frequency.value = 1000;
+    trebleFilter = audioCtx.createBiquadFilter(); trebleFilter.type = 'highshelf'; trebleFilter.frequency.value = 10000;
+
+    stereoPanner = audioCtx.createStereoPanner();
+    stereoPanner.pan.value = 0;
+
+    masterGain = audioCtx.createGain(); masterGain.gain.value = 0.7;
+
+    bassFilter.connect(midFilter);
+    midFilter.connect(trebleFilter);
+    trebleFilter.connect(stereoPanner);
+    stereoPanner.connect(masterGain);
+    masterGain.connect(analyser);
+    analyser.connect(audioCtx.destination);
+
+    spatialLfo = audioCtx.createOscillator();
+    spatialLfo.type = 'sine';
+    spatialLfo.frequency.value = 0.28;
+    spatialLfoGain = audioCtx.createGain();
+    spatialLfoGain.gain.value = 0;
+    spatialLfo.connect(spatialLfoGain);
+    spatialLfoGain.connect(stereoPanner.pan);
+    spatialLfo.start();
+}
+
+function toggleAudioSynth() {
+    initAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    synthPlaying = !synthPlaying;
+    clearInterval(synthInterval);
+    document.getElementById('play-icon').textContent = synthPlaying ? '⏸' : '▶';
+    document.getElementById('play-text').textContent = synthPlaying ? 'Tạm Dừng' : 'Phát Nhạc Không Gian';
+    document.getElementById('audio-status-badge').textContent = synthPlaying
+        ? `Đang phát Synth 3D • Stereo 8D: ${spatialEnabled ? 'BẬT' : 'TẮT'}`
+        : 'Tạm dừng • Biquad EQ + StereoPannerNode';
+    if (synthPlaying) {
+        const chord = () => {
+            [110, 164.8, 220, 329.6, 440].forEach(f => {
+                const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+                o.type = 'sine'; o.frequency.value = f;
+                g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                g.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.4);
+                g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.8);
+                o.connect(g); g.connect(bassFilter);
+                o.start(); o.stop(audioCtx.currentTime + 1.9);
+            });
+        };
+        chord();
+        synthInterval = setInterval(chord, 1900);
+    }
+}
+
+function handleAudioUpload(e) {
+    const f = e.target.files?.[0]; if (!f) return;
+    initAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const player = document.getElementById('local-audio-player');
+    if (localAudioObjectUrl) { try { URL.revokeObjectURL(localAudioObjectUrl); } catch (_) {} }
+    localAudioObjectUrl = URL.createObjectURL(f);
+    player.src = localAudioObjectUrl;
+    player.classList.remove('hidden');
+    if (!localMediaSource) {
+        localMediaSource = audioCtx.createMediaElementSource(player);
+        localMediaSource.connect(bassFilter);
+    }
+    if (synthPlaying) toggleAudioSynth();
+    player.play().catch(() => {});
+    document.getElementById('audio-status-badge').textContent = `🎵 Đang phát: ${f.name} • StereoPannerNode DSP`;
+    showToast(`🎵 Đã nạp & phát qua EQ 3D: ${f.name}`);
+}
+
+function updateEQ(t, v) {
+    initAudio(); v = Number(v);
+    if (t === 'bass') { bassFilter.gain.value = v; document.getElementById('bass-val').textContent = `${v >= 0 ? '+' : ''}${v} dB`; }
+    if (t === 'mid') { midFilter.gain.value = v; document.getElementById('mid-val').textContent = `${v >= 0 ? '+' : ''}${v} dB`; }
+    if (t === 'treble') { trebleFilter.gain.value = v; document.getElementById('treble-val').textContent = `${v >= 0 ? '+' : ''}${v} dB`; }
+    if (t === 'volume') { masterGain.gain.value = v / 100; document.getElementById('vol-val').textContent = `${v}%`; }
+}
+
+function toggleSpatial() {
+    initAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    spatialEnabled = !spatialEnabled;
+    const now = audioCtx.currentTime;
+    spatialLfoGain.gain.cancelScheduledValues(now);
+    spatialLfoGain.gain.setTargetAtTime(spatialEnabled ? 0.85 : 0, now, 0.08);
+    if (!spatialEnabled) stereoPanner.pan.setTargetAtTime(0, now, 0.08);
+    document.getElementById('spatial-btn').textContent = spatialEnabled ? 'Đang Bật (8D)' : 'Đang Tắt';
+    document.getElementById('spatial-btn').classList.toggle('bg-cyan-500/30', spatialEnabled);
+    document.getElementById('spatial-btn').classList.toggle('border-cyan-400', spatialEnabled);
+    showToast(spatialEnabled ? '🎧 Đã bật xoay âm StereoPannerNode (8D)' : '⏸️ Đã tắt hiệu ứng Stereo 8D');
+}
+
+function startVisualizer() {
+    const c = document.getElementById('visualizer-canvas'), ctx = c.getContext('2d');
+    const localPlayer = document.getElementById('local-audio-player');
+    let t = 0;
+    const draw = () => {
+        if (!document.hidden) {
+            const cw = c.parentElement.clientWidth, ch = c.parentElement.clientHeight;
+            if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
+            ctx.clearRect(0, 0, cw, ch);
+            const bars = 48, bw = (cw / bars) - 3, data = new Uint8Array(bars);
+            const isLocalPlaying = localPlayer && !localPlayer.paused && !localPlayer.ended;
+            if (analyser && (synthPlaying || isLocalPlaying)) analyser.getByteFrequencyData(data);
+            else { for (let i = 0; i < bars; i++) data[i] = 22 + Math.sin(i * 0.25 + t) * 18; t += 0.05; }
+            for (let i = 0; i < bars; i++) {
+                const bh = (data[i] / 255) * (ch * 0.85), hue = (i * 7 + t * 20) % 360;
+                ctx.fillStyle = `hsla(${hue},95%,60%,0.9)`; ctx.fillRect(i * (bw + 3) + 2, ch - bh, bw, bh);
+            }
+        }
+        requestAnimationFrame(draw);
+    };
+    draw();
+}
+
+/* ==================== CINEMA ==================== */
+const CINEMA_OFFICIAL = [
+    ["YouTube Movies","https://www.youtube.com/movies","Phim thuê/mua & miễn phí chính thức."],
+    ["Netflix","https://www.netflix.com/vn/","Kho phim toàn cầu phụ đề Việt."],
+    ["FPT Play","https://fptplay.vn/","Truyền hình, thể thao & phim bản quyền."],
+    ["VieON","https://vieon.vn/","Phim Việt & châu Á bản quyền."],
+    ["Galaxy Play","https://galaxyplay.vn/","Phim điện ảnh Việt & Hollywood."],
+    ["TV360","https://tv360.vn/","Truyền hình & phim Viettel."],
+    ["Plex Free","https://www.plex.tv/watch-free/","Phim miễn phí có quảng cáo."],
+    ["Internet Archive","https://archive.org/details/feature_films","Phim kinh điển Public Domain."]
+].map(([name, url, desc]) => ({ name, url, desc, type: "Nền tảng chính thức", country: "Toàn cầu" }));
+
+let cinemaFavs = new Set(), cinemaOnlyFav = false;
+function loadCinemaFavs() {
+    try {
+        const raw = JSON.parse(localStorage.getItem('ddgt_v23_cinema_favs') || '[]');
+        if (Array.isArray(raw)) cinemaFavs = new Set(raw);
+    } catch (_) {}
+    updateCinemaFavBadge();
+}
+function updateCinemaFavBadge() {
+    const el = document.getElementById('cinema-fav-count');
+    if (el) el.textContent = String(cinemaFavs.size);
+}
+function toggleCinemaFav(name) {
+    if (cinemaFavs.has(name)) cinemaFavs.delete(name); else cinemaFavs.add(name);
+    try { localStorage.setItem('ddgt_v23_cinema_favs', JSON.stringify([...cinemaFavs])); } catch (_) {}
+    updateCinemaFavBadge();
+    renderCinema();
+}
+function renderCinema() {
+    const q = (document.getElementById('cinema-q')?.value || '').toLowerCase();
+    const list = CINEMA_OFFICIAL.filter(it => (!cinemaOnlyFav || cinemaFavs.has(it.name)) && (!q || `${it.name} ${it.desc}`.toLowerCase().includes(q)));
+    document.getElementById('cinema-grid').innerHTML = list.map(it => {
+        const isFav = cinemaFavs.has(it.name);
+        return `
+        <div class="glass-panel glass-card-3d cinema-card">
+            <div class="flex items-start justify-between gap-2">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-cyan-300">${escapeHtml(it.country)} • ${escapeHtml(it.type)}</div>
+                <button data-action="fav-cinema" data-name="${escapeHtml(it.name)}" class="px-2 py-0.5 rounded-lg border text-xs transition ${isFav ? 'bg-amber-400/25 border-amber-300 text-amber-200' : 'bg-white/5 border-white/15 text-white/60 hover:text-amber-200'}" title="Lưu yêu thích">${isFav ? '★' : '☆'}</button>
+            </div>
+            <h3 class="text-sm font-bold text-white mt-2 mb-1.5">${escapeHtml(it.name)}</h3>
+            <p class="text-[11px] text-white/60 mb-4 flex-1">${escapeHtml(it.desc)}</p>
+            <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" class="btn-gold text-center py-2 rounded-xl text-xs">Truy Cập ↗</a>
+        </div>`;
+    }).join('') || `<div class="col-span-full text-center py-10 text-xs text-white/60">Chưa có nền tảng nào khớp bộ lọc.</div>`;
+}
+const resetAndRenderCinemaDebounced = debounce(renderCinema, 140);
+function resetCinemaFilters() { document.getElementById('cinema-q').value = ''; cinemaOnlyFav = false; document.getElementById('cinema-fav-toggle').classList.remove('ring-2'); renderCinema(); }
+function toggleCinemaFavView() { cinemaOnlyFav = !cinemaOnlyFav; document.getElementById('cinema-fav-toggle').classList.toggle('ring-2', cinemaOnlyFav); renderCinema(); }
+
+const newsList = [['VnExpress','https://vnexpress.net'],['Tuổi Trẻ','https://tuoitre.vn'],['Thanh Niên','https://thanhnien.vn'],['Dân Trí','https://dantri.com.vn'],['VietnamPlus','https://www.vietnamplus.vn'],['VTV News','https://vtv.vn'],['BBC News','https://www.bbc.com/news'],['CNN','https://edition.cnn.com'],['Reuters','https://www.reuters.com'],['Bloomberg','https://www.bloomberg.com']];
+const itList = [['Tinh Tế','https://tinhte.vn'],['GenK','https://genk.vn'],['Viblo','https://viblo.asia'],['TechCrunch','https://techcrunch.com'],['The Verge','https://www.theverge.com'],['GitHub','https://github.com'],['Stack Overflow','https://stackoverflow.com'],['MDN Web Docs','https://developer.mozilla.org']];
+const eduList = [['HOCMAI','https://hocmai.vn'],['VietJack','https://vietjack.com'],['Coursera','https://www.coursera.org'],['edX','https://www.edx.org'],['Khan Academy','https://www.khanacademy.org'],['Duolingo','https://www.duolingo.com'],['W3Schools','https://www.w3schools.com']];
+const aiList = [['ChatGPT','https://chat.openai.com'],['Google Gemini','https://gemini.google.com'],['Claude AI','https://claude.ai'],['Midjourney','https://www.midjourney.com'],['Perplexity','https://www.perplexity.ai'],['Cursor','https://www.cursor.com'],['Hugging Face','https://huggingface.co']];
+function renderGrid(id, items, icon) {
+    document.getElementById(id).innerHTML = items.map(([name, url], i) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="glass-panel glass-card-3d p-4 flex items-center gap-3.5"><div class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-lg">${icon}</div><div><div class="text-sm font-bold text-white">${i + 1}. ${escapeHtml(name)}</div><div class="text-[11px] text-white/55">Mở trực tiếp ↗</div></div></a>`).join('');
+}
+
+/* ==================== TRANSLATE (MYMEMORY + WEB FALLBACK) ==================== */
+const LANGS = [
+    ['vi','Tiếng Việt'],['en','Tiếng Anh'],['zh-CN','Tiếng Trung (Giản thể)'],['zh-TW','Tiếng Trung (Phồn thể)'],
+    ['ja','Tiếng Nhật'],['ko','Tiếng Hàn'],['fr','Tiếng Pháp'],['de','Tiếng Đức'],
+    ['es','Tiếng Tây Ban Nha'],['it','Tiếng Ý'],['pt','Tiếng Bồ Đào Nha'],['ru','Tiếng Nga'],
+    ['ar','Tiếng Ả Rập'],['hi','Tiếng Hindi'],['th','Tiếng Thái'],['id','Tiếng Indonesia'],
+    ['ms','Tiếng Mã Lai'],['fil','Tiếng Filipino'],['nl','Tiếng Hà Lan'],['pl','Tiếng Ba Lan'],
+    ['sv','Tiếng Thụy Điển'],['tr','Tiếng Thổ Nhĩ Kỳ'],['uk','Tiếng Ukraina'],['el','Tiếng Hy Lạp']
+];
+function normalizeLangCode(code) {
+    if (code === 'zh-CN') return 'zh-CN';
+    if (code === 'zh-TW') return 'zh-TW';
+    return code.split('-')[0];
+}
+function syncWebTranslateLink() {
+    const q = document.getElementById('translate-input')?.value || '';
+    const sl = document.getElementById('source-lang')?.value || 'auto';
+    const tl = document.getElementById('target-lang')?.value || 'vi';
+    const link = document.getElementById('open-web-translate-btn');
+    if (link) link.href = `https://translate.google.com/?sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&text=${encodeURIComponent(q.slice(0, 1000))}&op=translate`;
+}
+function populateLangs() {
+    document.getElementById('source-lang').innerHTML = `<option value="auto">✨ Tự động (→ EN)</option>` + LANGS.map(([c,n])=>`<option value="${escapeHtml(c)}">${escapeHtml(n)}</option>`).join('');
+    document.getElementById('target-lang').innerHTML = LANGS.map(([c,n])=>`<option value="${escapeHtml(c)}">${escapeHtml(n)}</option>`).join('');
+    document.getElementById('target-lang').value = 'vi';
+    document.getElementById('source-lang').addEventListener('change', syncWebTranslateLink);
+    document.getElementById('target-lang').addEventListener('change', syncWebTranslateLink);
+    document.getElementById('translate-input').addEventListener('input', syncWebTranslateLink);
+    syncWebTranslateLink();
+}
+async function executeTranslate() {
+    const q = document.getElementById('translate-input').value.trim(); if (!q) return showToast('⚠️ Nhập văn bản cần dịch!');
+    const slRaw = document.getElementById('source-lang').value;
+    const tlRaw = document.getElementById('target-lang').value;
+    const sl = slRaw === 'auto' ? (tlRaw === 'en' ? 'vi' : 'en') : normalizeLangCode(slRaw);
+    const tl = normalizeLangCode(tlRaw);
+    const statusEl = document.getElementById('translate-status');
+    const outEl = document.getElementById('translate-output');
+    statusEl.textContent = 'Đang dịch (MyMemory API)...';
+    try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000);
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(q.slice(0, 1500))}&langpair=${encodeURIComponent(sl)}|${encodeURIComponent(tl)}`;
+        const res = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const translated = data?.responseData?.translatedText || '';
+        if (!translated || /MYMEMORY WARNING/i.test(translated)) throw new Error('Rate limit');
+        outEl.value = translated;
+        statusEl.textContent = 'Hoàn tất ✓ (MyMemory)';
+    } catch (_) {
+        statusEl.textContent = 'Rate-limit / CORS — dùng nút 🌐 Mở Web ↗ để dịch đầy đủ';
+        showToast('⚠️ API dịch tạm giới hạn, bấm 🌐 Mở Web ↗ để dịch trực tiếp.');
+    }
+}
+function speakTranslation() { const t = document.getElementById('translate-output').value || document.getElementById('translate-input').value; if (t && 'speechSynthesis' in window) { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = document.getElementById('target-lang').value; speechSynthesis.speak(u); } }
+function copyTranslation() { copyText(document.getElementById('translate-output').value, 'Đã sao chép bản dịch!'); }
+
+/* Delegated click handlers */
+document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    if (action === 'play-tvlink') {
+        const it = TV_LINKS_DIRECTORY.find(x => x.id === btn.dataset.id);
+        if (it?.stream) playHtvStream(it.name, it.stream, it.status);
+    } else if (action === 'copy-tvlink') {
+        const it = TV_LINKS_DIRECTORY.find(x => x.id === btn.dataset.id);
+        if (it) copyText(it.stream || it.web, `Đã sao chép link ${it.name}`);
+    } else if (action === 'load-pl') {
+        loadPlaylistByUrl(btn.dataset.url, btn.dataset.badge, btn.dataset.name);
+    } else if (action === 'copy-pl') {
+        copyText(btn.dataset.url, `Đã sao chép ${btn.dataset.badge}`);
+    } else if (action === 'fav-cinema') {
+        toggleCinemaFav(btn.dataset.name);
+    }
+});
+
+window.addEventListener('keydown', (e) => {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    const tvVisible = !document.getElementById('panel-tv')?.classList.contains('hidden');
+    if (!tvVisible) return;
+    if (e.key === 'ArrowRight') nextChannel();
+    else if (e.key === 'ArrowLeft') prevChannel();
+    else if (e.key === 'f' || e.key === 'F') toggleTheaterMode();
+});
+
+renderCuratedPlaylists();
+window.addEventListener('DOMContentLoaded', () => {
+    loadFavs(); loadCinemaFavs(); loadRecentChannels(); loadProxyConfig();
+    applyBrandConfig();
+    initAmbientCanvas();
+    setTheme(localStorage.getItem('ddgt_v23_theme') || 'surreal-diamond', true);
+    animateMulticolorLotus('lotus-left');
+    animateFlag('flag-right');
+    startVisualizer();
+    renderTvLinks();
+    renderHtvGrid();
+    renderVtvGrid();
+    renderCinema();
+    renderGrid('grid-news', newsList, '📰');
+    renderGrid('grid-it', itList, '💻');
+    renderGrid('grid-edu', eduList, '🎓');
+    renderGrid('grid-ai', aiList, '🤖');
+    populateLangs();
+    renderChannels();
+    if (channels.length) playChannelById(channels[0].id);
+});
+    </script>
+</body>
+</html>
